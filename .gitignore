@@ -1,0 +1,6 @@
+.env
+.env.local
+!.env.example
+vendor/
+node_modules/
+.next/

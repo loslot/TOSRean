@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+const LIMIT_MS = 5000, MAX_OUTPUT = 10000;
+let py = null;
+
+// JavaScript: a new worker for every run, stopped when it finishes.
+const jsWorker = (code, tests) => {
+  const send = "const __p=self.postMessage.bind(self),__o=[];const __l=(...a)=>{if(__o.length<200)__o.push(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '))};self.console={log:__l,error:__l,warn:__l,info:__l};";
+  const check = tests.map((t) =>
+    `(()=>{try{return{name:${JSON.stringify(t.name)},pass:!!(${t.code})}}catch(e){return{name:${JSON.stringify(t.name)},pass:false,error:String(e)}}})()`);
+  return new Worker(URL.createObjectURL(new Blob(
+    [send, code, `\n;__p({output:__o.join("\\n"),results:[${check.join(",")}]});`],
+    { type: "text/javascript" })));
+};
+
+// Python: Pyodide loads once and is reused until a run takes too long.
+// A sandboxed page cannot start a module worker, so this is a normal worker that
+// uses import(). Removing importScripts makes Pyodide accept it.
+const pyWorker = () => new Worker(URL.createObjectURL(new Blob([`(async () => {
+  self.importScripts = () => { throw new TypeError("not available"); };
+  const { loadPyodide } = await import("${PYODIDE}pyodide.mjs");
+  const pyodide = await loadPyodide({ indexURL: "${PYODIDE}" });
+  postMessage({ ready: true });
+  onmessage = ({ data: { code, tests } }) => {
+    let output = ""; const results = []; let error = null;
+    const add = (s) => { if (output.length < ${MAX_OUTPUT}) output += s + "\\n"; };
+    pyodide.setStdout({ batched: add }); pyodide.setStderr({ batched: add });
+    const globals = pyodide.toPy({ __name__: "__main__" });
+    try {
+      pyodide.runPython(code, { globals });
+      for (const t of tests) {
+        try { results.push({ name: t.name, pass: pyodide.runPython("bool(" + t.code + ")", { globals }) }); }
+        catch (e) { results.push({ name: t.name, pass: false, error: String(e.message).trim().split("\\n").pop() }); }
+      }
+    } catch (e) { error = String(e.message).trim().split("\\n").pop(); }
+    postMessage({ output, results, error });
+  };
+})().catch(() => postMessage({ error: "Could not load Python. Check your internet connection.", stopped: true }));`],
+  { type: "text/javascript" })));
+
+const run = (worker, ready, payload) => new Promise((resolve) => {
+  const timer = () => setTimeout(() => done({ error: "Stopped: the code ran longer than 5 seconds.", stopped: true }), LIMIT_MS);
+  let t = ready ? timer() : null;
+  const done = (r) => { clearTimeout(t); worker.onmessage = worker.onerror = null; resolve(r); };
+  worker.onmessage = ({ data }) => {
+    if (data.ready) { worker.postMessage(payload); t = timer(); } else done(data);
+  };
+  worker.onerror = (e) => { e.preventDefault(); done({ error: `${e.message} (line ${e.lineno})` }); };
+  if (ready && payload) worker.postMessage(payload);
+});
+
+addEventListener("message", async ({ data, source }) => {
+  if (source !== parent) return;
+  const { id, language, code, tests = [] } = data;
+  let r;
+  if (language === "python") {
+    const first = !py; py ??= pyWorker();
+    r = await run(py, !first, { code, tests });
+    if (r.stopped) { py.terminate(); py = null; }
+  } else {
+    const w = jsWorker(code, tests);
+    r = await run(w, true, null);
+    w.terminate();
+  }
+  parent.postMessage({ id, output: String(r.output ?? "").slice(0, MAX_OUTPUT), results: r.results ?? [], error: r.error ?? null }, "*");
+});
+</script>
