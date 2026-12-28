@@ -26,7 +26,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-line bg-surface print:hidden">
-      <div className="krama h-1.5" />
+      <div className="krama h-3" />
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2">
         <Link href="/" className={`rounded-sm text-lg font-bold tracking-tight ${focus}`}>
           TOS<span className="text-brand">Rean</span>

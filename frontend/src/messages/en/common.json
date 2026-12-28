@@ -60,5 +60,15 @@
     "youtube": "Enter a YouTube link, for example https://youtu.be/…",
     "correct_option": "Choose the correct option.",
     "certificate_code": "A code has only letters, numbers and dashes."
+  },
+  "motion": {
+    "pause": "Pause animation",
+    "play": "Play animation"
+  },
+  "proverb": {
+    "title": "Khmer proverb",
+    "boats": "Knowledge comes from learning, wealth comes from seeking.",
+    "kites": "Farm with water, fight with rice: prepare what you need before you start.",
+    "lotus": "Drop by drop, the bamboo tube fills: small steps add up."
   }
 }
