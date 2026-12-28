@@ -1,0 +1,69 @@
+# Render Blueprint: the Laravel API and its Postgres database.
+# Render asks for every "sync: false" value when you create the Blueprint.
+databases:
+  - name: tosrean-db
+    plan: free
+    region: singapore
+    databaseName: tosrean
+    user: tosrean
+    ipAllowList: [] # Only services on Render can connect.
+
+services:
+  - type: web
+    name: tosrean-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /up
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: APP_NAME
+        value: TOSRean
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_TIMEZONE
+        value: Asia/Phnom_Penh
+      - key: APP_KEY # php artisan key:generate --show
+        sync: false
+      - key: APP_URL # https://api.your-domain.com
+        sync: false
+      - key: FRONTEND_URL # https://your-domain.com
+        sync: false
+      - key: SESSION_DOMAIN # .your-domain.com
+        sync: false
+      - key: SANCTUM_STATEFUL_DOMAINS # your-domain.com
+        sync: false
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: tosrean-db
+          property: connectionString
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      # Course thumbnails. "public" loses them on every restart. For S3 or Cloudflare R2,
+      # set this to "s3" and add the AWS_* variables, including AWS_URL, in the dashboard.
+      - key: UPLOADS_DISK
+        value: public

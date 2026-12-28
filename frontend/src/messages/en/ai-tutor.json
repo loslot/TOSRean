@@ -1,1 +1,40 @@
-{}
+{
+  "title": "AI tutor",
+  "usage": "{used} of {limit} answers today",
+  "get_hint": "Get a hint",
+  "hint_level": "Hint {level}",
+  "get_fix": "Fix my code",
+  "get_feedback": "Get feedback",
+  "question": "Ask a coding question",
+  "ask": "Ask",
+  "thinking": "The AI tutor is thinking…",
+  "fix_title": "Suggested fix",
+  "show_fix": "Show the fixed code",
+  "use_code": "Use this code",
+  "close": "Close",
+  "warning": "AI can be wrong. Test the code yourself.",
+  "privacy": "Your code and questions are sent to Google Gemini.",
+  "login": "Log in to use the AI tutor.",
+  "see_plans": "See the plans",
+  "type": {
+    "ASK": "Question",
+    "HINT": "Hint",
+    "FIX": "Fix",
+    "FEEDBACK": "Feedback"
+  },
+  "errors": {
+    "unknown": "Something went wrong. Try again.",
+    "http_0": "Could not reach the server. Check your internet connection.",
+    "http_401": "Please log in first.",
+    "http_403": "You cannot use the AI tutor here.",
+    "http_422": "Your code or question is too long.",
+    "http_429": "Too many questions. Wait one minute.",
+    "AI_LIMIT": "You used all AI answers for today.",
+    "AI_LOCKED": "The AI tutor is locked during a quiz.",
+    "AI_ADULT_ONLY": "You must confirm that you are 18 or older to use the AI tutor.",
+    "AI_BUSY": "Wait for the last answer first.",
+    "AI_FIX_LOCKED": "To get a fix, use 1 hint and check your code once.",
+    "AI_FEEDBACK_LOCKED": "Pass all tests before you ask for feedback.",
+    "AI_UNAVAILABLE": "The AI tutor did not answer. Try again. Your daily limit was not used."
+  }
+}

@@ -1,1 +1,18 @@
-{}
+{
+  "certificate": "Certificate",
+  "print": "Print",
+  "given_to": "This certificate is given to",
+  "for_course": "for completing the course",
+  "instructor": "Instructor",
+  "date": "Date",
+  "code": "Certificate code",
+  "sample": "Sample, not a real certificate",
+  "not_found": "Certificate not found",
+  "not_found_help": "No certificate has the code {code}. Check the code.",
+  "check_another": "Check another code",
+  "verify": "Verify a certificate",
+  "verify_help": "Enter the code printed on the certificate.",
+  "check": "Check",
+  "sample_code": "Try the code SAMPLE.",
+  "mine": "My certificates"
+}

@@ -6,4 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ChallengeTest extends Model
 {
+    public $timestamps = false;
+
+    protected $guarded = ['id'];
 }

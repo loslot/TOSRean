@@ -8,13 +8,13 @@ class RejectCourseRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // TODO
-        return false;
+        return true; // The route already requires the ADMIN role.
     }
 
     public function rules(): array
     {
-        // TODO
-        return [];
+        return [
+            'reason' => ['required', 'string', 'max:500'],
+        ];
     }
 }

@@ -2,19 +2,21 @@
 
 namespace App\Features\AiTutor\Requests;
 
+use App\Features\AiTutor\Rules\MaxBytes;
 use Illuminate\Foundation\Http\FormRequest;
 
 class FeedbackRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // TODO
-        return false;
+        return true; // The route checks the role and AiTutorService checks access to the lesson.
     }
 
     public function rules(): array
     {
-        // TODO
-        return [];
+        return [
+            'challenge_id' => ['required', 'integer'],
+            'code' => ['required', 'string', new MaxBytes],
+        ];
     }
 }

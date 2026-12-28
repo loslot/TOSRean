@@ -1,1 +1,63 @@
-{}
+{
+  "profile": "Profile",
+  "password_title": "Change password",
+  "plan": "Plan",
+  "plan_ends": "Ends on {date}",
+  "see_plans": "See the plans",
+  "save": "Save",
+  "saved": "Saved.",
+  "full_name": "Full name",
+  "full_name_help": "This name is printed on your certificates.",
+  "phone": "Phone number",
+  "language": "Language",
+  "bio": "About you",
+  "bio_help": "Shown on the course page if you are an instructor.",
+  "email": "Email",
+  "users": "Users",
+  "create": "Create account",
+  "search": "Search by name or email",
+  "search_button": "Search",
+  "all_roles": "All roles",
+  "all_statuses": "All statuses",
+  "role_label": "Role",
+  "status_label": "Status",
+  "joined": "Joined",
+  "actions": "Actions",
+  "no_users": "No users found.",
+  "block": "Block",
+  "unblock": "Unblock",
+  "block_title": "Block {name}?",
+  "unblock_title": "Unblock {name}?",
+  "change_role": "Change role",
+  "change_role_title": "Change the role of {name}",
+  "reset_password": "Set password",
+  "reset_password_title": "Set a temporary password for {name}",
+  "temporary_password": "Temporary password",
+  "temporary_password_help": "At least 8 characters. Ask the user to change it after login.",
+  "role": {
+    "STUDENT": "Student",
+    "INSTRUCTOR": "Instructor",
+    "ADMIN": "Admin"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "BLOCKED": "Blocked"
+  },
+  "settings": {
+    "title": "Settings",
+    "help": "Saved in this browser.",
+    "language": "Language",
+    "theme": "Colors",
+    "themes": {
+      "system": "Same as device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "text_size": "Text size",
+    "sizes": {
+      "normal": "Normal",
+      "large": "Large",
+      "larger": "Larger"
+    }
+  }
+}

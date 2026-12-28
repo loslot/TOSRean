@@ -32,6 +32,10 @@ npm run dev
 
 The website runs at `http://localhost:3000`.
 
+
+
+
+
 ## Set up on Windows
 
 Use PowerShell for these steps. The project folder can be anywhere; it does not have to be in `C:\xampp\htdocs`.

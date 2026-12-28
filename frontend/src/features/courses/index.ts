@@ -5,3 +5,6 @@ export { ApprovalsPage } from "./components/approvals-page";
 export { CourseForm } from "./components/course-form";
 export { CourseStatusBadge } from "./components/course-status-badge";
 export { RejectDialog } from "./components/reject-dialog";
+export { CourseCover } from "./components/course-cover";
+export { useCategories } from "./hooks/use-courses";
+export type { Category, CourseLanguage, CourseLesson, CourseLevel, CourseQuiz, FullCourse } from "./types";

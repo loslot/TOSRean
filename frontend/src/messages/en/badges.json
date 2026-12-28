@@ -1,1 +1,8 @@
-{}
+{
+  "badges": "Badges",
+  "count": "You earned {earned} of {total} badges.",
+  "earned": "Earned on {date}",
+  "not_earned": "Not earned yet",
+  "new_badge": "New badge!",
+  "close": "Close"
+}

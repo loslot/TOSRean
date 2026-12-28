@@ -5,3 +5,5 @@ export { LessonForm } from "./components/lesson-form";
 export { ChallengeForm } from "./components/challenge-form";
 export { YoutubePicker } from "./components/youtube-picker";
 export { LessonContent } from "./components/lesson-content";
+export { SAMPLE_LESSONS } from "./sample";
+export type { LessonType, StudentLesson } from "./types";

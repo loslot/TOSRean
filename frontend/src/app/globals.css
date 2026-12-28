@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f7fa;
+  --foreground: #172033;
+  --surface: #ffffff;
+  --line: #d5dce7;
+  --muted: #55617a;
+  --brand: #2446b8;
+  --brand-strong: #1a3591;
+  --brand-soft: #e6ecfb;
+  --on-brand: #ffffff;
+  --danger: #b3261e;
+  --danger-soft: #fdeceb;
+  --success: #17693f;
+  --success-soft: #e2f4ea;
+  --warning: #855000;
+  --warning-soft: #fdf0d8;
+}
+
+/* next-themes sets this attribute, also when the theme follows the device. */
+[data-theme="dark"] {
+  --background: #0e1420;
+  --foreground: #e7ecf5;
+  --surface: #172030;
+  --line: #2d3a50;
+  --muted: #9eabc2;
+  --brand: #9db4ff;
+  --brand-strong: #bccbff;
+  --brand-soft: #22305a;
+  --on-brand: #0e1420;
+  --danger: #ff9d95;
+  --danger-soft: #44201f;
+  --success: #7fd8a6;
+  --success-soft: #16382a;
+  --warning: #f3c170;
+  --warning-soft: #3e2f14;
+}
+
+[data-text-size="large"] {
+  font-size: 112.5%;
+}
+
+[data-text-size="larger"] {
+  font-size: 125%;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-geist-sans), var(--font-khmer), sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-khmer), monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-khmer), sans-serif;
+}
+
+/* Khmer has marks above and below the letters, so headings need more room than Latin text. */
+:lang(km) :is(h1, h2, h3) {
+  line-height: 1.6;
+}
+
+/* The checked pattern of a krama, the Cambodian scarf. */
+@utility krama {
+  --check: color-mix(in srgb, var(--brand) 32%, transparent);
+  background-color: var(--brand-soft);
+  background-image:
+    linear-gradient(90deg, var(--check) 50%, transparent 50%), linear-gradient(var(--check) 50%, transparent 50%);
+  background-size: 12px 12px;
 }

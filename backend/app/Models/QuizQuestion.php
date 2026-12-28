@@ -3,7 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class QuizQuestion extends Model
 {
+    protected $guarded = ['id'];
+
+    public function options(): HasMany
+    {
+        return $this->hasMany(QuizOption::class, 'question_id')->orderBy('position')->orderBy('id');
+    }
 }

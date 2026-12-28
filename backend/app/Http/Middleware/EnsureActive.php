@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserStatus;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,6 +11,8 @@ class EnsureActive
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort(501, 'Not implemented');
+        abort_unless($request->user()?->status === UserStatus::ACTIVE, 403, 'This account is blocked.');
+
+        return $next($request);
     }
 }

@@ -1,1 +1,71 @@
-{}
+{
+  "courses": "Courses",
+  "search": "Search courses",
+  "search_button": "Search",
+  "filter": {
+    "category": "Category",
+    "level": "Level",
+    "language": "Taught in",
+    "sort": "Order"
+  },
+  "all_categories": "All categories",
+  "all_levels": "All levels",
+  "all_languages": "All languages",
+  "sort": {
+    "newest": "Newest first",
+    "popular": "Most students first"
+  },
+  "level": {
+    "BEGINNER": "Beginner",
+    "INTERMEDIATE": "Intermediate",
+    "ADVANCED": "Advanced"
+  },
+  "language": {
+    "km": "Khmer",
+    "en": "English"
+  },
+  "lesson_type": {
+    "VIDEO": "Video",
+    "TEXT": "Text",
+    "CODE": "Code"
+  },
+  "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+  "students": "{count, plural, one {# student} other {# students}}",
+  "minutes": "{count} min",
+  "no_results": "No courses found. Try fewer filters.",
+  "back": "All courses",
+  "learn": "What you will learn",
+  "content": "Course content",
+  "preview": "Try for free",
+  "preview_label": "Try for free: {title}",
+  "instructor": "Instructor",
+  "joined": "Joined",
+  "home": {
+    "title": "Learn to code in Khmer, in your browser",
+    "text": "Short lessons, real exercises and an AI tutor that gives hints before answers. Nothing to install.",
+    "browse": "Browse courses",
+    "playground": "Open the playground",
+    "try": "Try it now",
+    "how": "How a course works",
+    "newest": "Newest courses",
+    "all": "All courses",
+    "steps": {
+      "learn": {
+        "title": "Learn",
+        "text": "Read a short lesson or watch a video."
+      },
+      "practice": {
+        "title": "Practice",
+        "text": "Write code and check it with tests right away."
+      },
+      "help": {
+        "title": "Get help",
+        "text": "Stuck? The AI tutor gives you a hint first."
+      },
+      "prove": {
+        "title": "Prove it",
+        "text": "Pass the final quiz and get a free certificate."
+      }
+    }
+  }
+}

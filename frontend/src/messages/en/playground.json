@@ -1,1 +1,19 @@
-{}
+{
+  "title": "Playground",
+  "help": "Your code runs in your browser and is saved only there.",
+  "language": "Programming language",
+  "editor": "Code editor",
+  "run": "Run",
+  "running": "Running…",
+  "check": "Check",
+  "reset": "Reset to the example",
+  "python_help": "The first Python run downloads about 13 MB.",
+  "output": "Output",
+  "output_empty": "Press Run to see the output.",
+  "no_output": "The code ran and printed nothing.",
+  "passed": "{passed} of {total} tests passed",
+  "pass": "Passed",
+  "fail": "Failed",
+  "preview": "Preview",
+  "runner": "Code runner"
+}

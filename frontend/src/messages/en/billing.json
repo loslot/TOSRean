@@ -1,1 +1,36 @@
-{}
+{
+  "plans": "Plans",
+  "plans_help": "Courses, quizzes, certificates and badges are free on every plan. Plus gives you more AI answers per day.",
+  "current": "Your plan",
+  "days": "for {count} days",
+  "ai_limit": "{count} AI answers per day",
+  "choose": "Choose",
+  "extend": "Extend",
+  "ends": "Your plan ends on {date}.",
+  "my_payments": "My payments",
+  "pay_title": "Pay for {plan}",
+  "close": "Close",
+  "step_scan": "Scan the KHQR code with your bank app and pay {amount}.",
+  "step_number": "Copy the transaction number from your bank app.",
+  "step_wait": "An admin checks the payment, then your plan starts.",
+  "no_khqr": "The KHQR code is not added yet. Do not pay now.",
+  "send": "Send for checking",
+  "sent": "Sent. An admin will check your payment.",
+  "reference": "Transaction number",
+  "reference_help": "From the receipt in your bank app.",
+  "once": "Each transaction number works once.",
+  "payments": "Payments",
+  "payments_help": "Find the transaction in the bank app before you confirm.",
+  "filter": "Status",
+  "status": {
+    "PENDING": "Waiting",
+    "CONFIRMED": "Confirmed",
+    "REJECTED": "Rejected"
+  },
+  "no_payments": "No payments here.",
+  "confirm": "Confirm",
+  "confirm_title": "Confirm this payment?",
+  "confirm_help": "The plan starts at once. Confirm only if you see the money in the bank app.",
+  "reject": "Reject",
+  "reject_title": "Reject this payment?"
+}
