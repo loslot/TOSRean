@@ -6,7 +6,7 @@
   "registrationEmailAsUsername": true,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
-  "resetPasswordAllowed": false,
+  "resetPasswordAllowed": true,
   "verifyEmail": false,
   "passwordPolicy": "length(8)",
   "bruteForceProtected": true,
@@ -117,5 +117,16 @@
     "km",
     "en"
   ],
-  "defaultLocale": "km"
+  "defaultLocale": "km",
+  "emailTheme": "tosrean",
+  "actionTokenGeneratedByUserLifespan": 900,
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@tosrean.local",
+    "fromDisplayName": "TOSRean",
+    "auth": "false",
+    "ssl": "false",
+    "starttls": "false"
+  }
 }

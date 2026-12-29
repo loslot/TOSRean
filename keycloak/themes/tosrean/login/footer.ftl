@@ -1,7 +1,4 @@
 <#macro content>
-<#if (pageId!"") == "login">
-  <p class="tosrean-help">${msg("forgotHelp")}</p>
-</#if>
 <#-- tosrean.css shows this row below the title. -->
 <div class="tosrean-bar">
   <#if client?? && client.baseUrl?has_content>

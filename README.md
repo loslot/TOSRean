@@ -135,7 +135,16 @@ Local test accounts, password `password`: `student@example.com`, `instructor@exa
 
 `keycloak/tosrean-realm.json` is imported only on the first start. To import it again, run `docker compose --env-file backend/.env down -v` first; this deletes the local Keycloak accounts.
 
-The look of the login pages is in `keycloak/themes/tosrean/login`: colors in `resources/css/tosrean.css`, texts in `messages/`. Reload the page to see a change. If you started Keycloak before this theme existed, choose `tosrean` in the admin page under **Realm settings** > **Themes** > **Login theme**, and turn on `km` and `en` under **Localization**.
+"Forgot password?" sends an email with a link that works for 15 minutes. Locally no real email is sent: Mailpit catches it, open `http://localhost:8025` to read it. For real emails, enter an SMTP server in the Keycloak admin page under **Realm settings** > **Email**.
+
+"Continue with Google" appears on the login page only after you add Google to your own Keycloak:
+
+1. In [Google Cloud](https://console.cloud.google.com/auth/clients), create an OAuth client of type **Web application** with the redirect URI `http://localhost:8080/realms/tosrean/broker/google/endpoint`. While the app is in testing, add each Google account under **Audience** > **Test users**.
+2. In the Keycloak admin page, open **Identity providers** > **Google**, enter the client ID and secret, and click **Add**. Then turn on **Trust Email** and save.
+
+Never commit the client secret. A new Google user confirms their age once on the register page.
+
+The look of the login pages is in `keycloak/themes/tosrean/login`: colors in `resources/css/tosrean.css`, texts in `messages/`. The emails are in `keycloak/themes/tosrean/email`. Reload the page to see a change. If you started Keycloak before this theme existed, choose `tosrean` in the admin page under **Realm settings** > **Themes** > **Login theme**, and turn on `km` and `en` under **Localization**.
 
 | Method | Endpoint | Use |
 |---|---|---|

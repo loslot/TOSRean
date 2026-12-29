@@ -218,10 +218,6 @@ body::before {
   order: 2;
 }
 
-.tosrean-help {
-  order: 3;
-}
-
 /* The language choice of Keycloak itself is hidden. */
 .pf-v5-c-login__main-header {
   display: block;
@@ -256,20 +252,14 @@ a:focus-visible {
   color: var(--danger);
 }
 
-.tosrean-help {
-  padding: 0 1rem 1.5rem;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
 .tosrean-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   order: 1;
-  padding: 0 2rem 1.25rem;
+  /* The same sides as the form below. */
+  padding: 0 var(--pf-v5-c-login__main-body--PaddingRight, 2rem) 1.25rem var(--pf-v5-c-login__main-body--PaddingLeft, 2rem);
   font-size: 0.875rem;
 }
 
@@ -319,4 +309,23 @@ a:focus-visible {
 .pf-v5-c-form .pf-v5-c-button.pf-m-secondary,
 .pf-v5-c-form .pf-v5-c-button.pf-m-secondary::after {
   border-radius: 0.625rem;
+}
+
+/* "Continue with Google", as large as the login button. */
+#kc-social-providers .pf-v5-c-button {
+  min-height: 2.875rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.625rem;
+  background: var(--field);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+#kc-social-providers .pf-v5-c-button::after {
+  border: 0;
+}
+
+#kc-social-providers .pf-v5-c-button:hover {
+  border-color: var(--brand);
 }
