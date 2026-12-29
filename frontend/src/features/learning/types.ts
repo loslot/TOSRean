@@ -1,4 +1,4 @@
-import type { LessonType, StudentLesson } from "@/features/lessons";
+import type { VideoLesson } from "@/features/lessons";
 
 export type EnrollmentStatus = "ACTIVE" | "COMPLETED";
 
@@ -16,9 +16,7 @@ export type Outline = {
   /** The lesson to continue with. */
   continue_lesson_id: number | null;
   has_quiz: boolean;
-  sections: { id: number; title: string; lessons: { id: number; title: string; type: LessonType; is_completed: boolean }[] }[];
+  sections: { id: number; title: string; lessons: { id: number; title: string; is_completed: boolean }[] }[];
 };
 
-export type LearningLesson = StudentLesson & { is_completed: boolean; last_code: string | null };
-
-export type Submission = { id: number; passed_tests: number; total_tests: number; is_passed: boolean; submitted_at: string };
+export type LearningLesson = VideoLesson & { is_completed: boolean };

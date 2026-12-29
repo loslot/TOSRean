@@ -55,5 +55,6 @@
   "remove_option": "Delete option {number}",
   "add_option": "Add option",
   "explanation": "Explanation (optional)",
-  "explanation_help": "Shown after the quiz."
+  "explanation_help": "Shown after the quiz.",
+  "correct_count": "{correct} of {total} correct."
 }

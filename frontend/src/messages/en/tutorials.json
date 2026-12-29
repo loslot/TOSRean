@@ -1,6 +1,6 @@
 {
   "title": "Free tutorials",
-  "help": "Short steps with code you can change and run. No account needed.",
+  "help": "Short steps with code you can change and run, and a quiz at the end. No account needed.",
   "free": "Free",
   "steps": "{count, plural, one {# step} other {# steps}}",
   "back": "All tutorials",
@@ -9,6 +9,9 @@
   "previous": "Previous",
   "next": "Next step",
   "reset": "Back to the example",
-  "next_courses": "Want exercises, a quiz and a certificate? Beginner courses are free too.",
-  "browse": "Browse courses"
+  "next_courses": "Want to learn more with videos and get a certificate? Beginner courses are free too.",
+  "browse": "Browse courses",
+  "quiz": "Quiz",
+  "open_quiz": "Take the quiz",
+  "quiz_help": "Check what you remember. Your score is not saved."
 }

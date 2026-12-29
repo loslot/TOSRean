@@ -22,36 +22,11 @@
   "add_section": "Add section",
   "section_title": "Section title",
   "lesson_title": "Lesson title",
-  "lesson_type": "Type",
-  "type": {
-    "VIDEO": "Video",
-    "TEXT": "Text",
-    "CODE": "Code"
-  },
   "minutes": "Minutes to finish",
   "minutes_count": "{count} min",
-  "content": {
-    "TEXT": "Lesson text",
-    "VIDEO": "Notes under the video (optional)",
-    "CODE": "Task"
-  },
   "is_preview": "Guests can open this lesson for free",
   "video_url": "YouTube link",
   "check_video": "Check video",
   "cannot_embed": "The owner of this video does not allow it on other websites. Choose another video.",
-  "challenge": "Code challenge",
-  "code_language": "Programming language",
-  "starter_code": "Starter code",
-  "starter_code_help": "Students see this first.",
-  "solution_code": "Solution",
-  "solution_code_help": "Never shown to students or sent to the AI.",
-  "tests": "Tests",
-  "tests_help": "A test is an expression that must be true, for example average([80, 90]) === 85.",
-  "tests_help_html": "A test is a CSS selector that must exist, for example a[href].",
-  "test_name": "What it checks",
-  "test_code": "Test",
-  "remove_test": "Delete test {number}",
-  "add_test": "Add test",
-  "try": "Try the solution",
-  "hide_try": "Hide the editor"
+  "notes": "Notes under the video (optional)"
 }

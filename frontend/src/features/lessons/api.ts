@@ -2,13 +2,13 @@ import type { FullCourse } from "@/features/courses";
 import { featureApi, queryString } from "@/lib/feature-api";
 import { sampleFullCourse, samplePreview } from "./sample";
 import { lessonBody, type LessonFormResult } from "./schemas";
-import type { StudentLesson, YouTubeVideo } from "./types";
+import type { VideoLesson, YouTubeVideo } from "./types";
 
 /** Change to true when backend/app/Features/Lessons is finished. */
 const api = featureApi(false);
 export const isSample = api.isSample;
 
-export const getPreview = (id: number) => api.get<StudentLesson>(`/lessons/${id}/preview`, () => samplePreview(id));
+export const getPreview = (id: number) => api.get<VideoLesson>(`/lessons/${id}/preview`, () => samplePreview(id));
 
 export type EditorCourse = Pick<FullCourse, "id" | "title" | "status" | "sections">;
 export const getEditorCourse = (id: number) => api.get<EditorCourse>(`/instructor/courses/${id}`, () => sampleFullCourse(id));

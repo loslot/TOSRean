@@ -55,5 +55,6 @@
   "remove_option": "លុបជម្រើសទី {number}",
   "add_option": "បន្ថែមជម្រើស",
   "explanation": "ការពន្យល់ (មិនចាំបាច់)",
-  "explanation_help": "បង្ហាញក្រោយពេលធ្វើតេស្ត។"
+  "explanation_help": "បង្ហាញក្រោយពេលធ្វើតេស្ត។",
+  "correct_count": "ត្រឹមត្រូវ {correct} ក្នុងចំណោម {total}។"
 }

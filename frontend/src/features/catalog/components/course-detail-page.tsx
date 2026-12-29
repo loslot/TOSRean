@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { QueryView, SampleNotice } from "@/components/ui/states";
-import { badge, card, link, muted, page, title, tones } from "@/components/ui/styles";
+import { card, link, muted, page, title } from "@/components/ui/styles";
 import { PlusGate } from "@/features/billing";
 import { CourseCover, requiresPlus } from "@/features/courses";
 import { EnrollButton } from "@/features/learning";
@@ -50,7 +50,6 @@ function Detail({ course }: { course: CatalogCourseDetail }) {
               <ul className="divide-y divide-line">
                 {section.lessons.map((lesson) => (
                   <li key={lesson.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
-                    <span className={`${badge} ${tones.neutral}`}>{t(`lesson_type.${lesson.type}`)}</span>
                     <span className="min-w-0 flex-1 break-words">{lesson.title}</span>
                     {lesson.is_preview && (
                       <Link href={`/lessons/${lesson.id}/preview`} className={`${link} text-sm`} aria-label={t("preview_label", { title: lesson.title })}>

@@ -2,10 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { youtubeId } from "@/lib/utils";
-import type { StudentLesson } from "../types";
+import type { VideoLesson } from "../types";
 
-/** The video and the text of a lesson. Text is shown as text, never as HTML. */
-export function LessonContent({ lesson }: { lesson: Pick<StudentLesson, "title" | "content" | "video_url"> }) {
+/** The video of a lesson and the notes under it. Notes are shown as text, never as HTML. */
+export function LessonContent({ lesson }: { lesson: Pick<VideoLesson, "title" | "content" | "video_url"> }) {
   const t = useTranslations("lessons");
   const videoId = lesson.video_url && youtubeId(lesson.video_url);
   return (

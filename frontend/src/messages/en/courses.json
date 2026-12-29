@@ -1,7 +1,7 @@
 {
   "my_courses": "My courses",
   "create": "Create course",
-  "create_help": "The course starts as a draft. You add lessons and a quiz after this step.",
+  "create_help": "The course starts as a draft. After this step, you add YouTube videos and a final quiz.",
   "approvals": "Course approvals",
   "back": "Back to my courses",
   "search": "Search by title",
@@ -49,9 +49,6 @@
   "unpublish": "Unpublish",
   "reject_title": "Reject “{title}”",
   "reject_reason": "What must the instructor change?",
-  "starter_code": "Starter code",
-  "solution_code": "Solution",
-  "tests": "Tests",
   "no_quiz": "This course has no quiz.",
   "quiz": "Quiz: {title} ({count, plural, one {# question} other {# questions}}, pass {score}%)",
   "correct": "correct",
@@ -69,11 +66,6 @@
   "language": {
     "km": "Khmer",
     "en": "English"
-  },
-  "lesson_type": {
-    "VIDEO": "video",
-    "TEXT": "text",
-    "CODE": "code"
   },
   "fields": {
     "title": "Title",

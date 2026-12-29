@@ -26,23 +26,14 @@ export type Course = {
   lessons_count: number;
 };
 
-export type ChallengeTest = { id: number; name: string; code: string; position: number };
-
+/** Every lesson is a YouTube video with optional notes. */
 export type CourseLesson = {
   id: number;
   title: string;
-  type: "VIDEO" | "TEXT" | "CODE";
   video_url: string | null;
   content: string | null;
   duration_minutes: number | null;
   is_preview: boolean;
-  challenge: {
-    id: number;
-    language: "javascript" | "python" | "html";
-    starter_code: string;
-    solution_code: string;
-    tests: ChallengeTest[];
-  } | null;
 };
 
 export type CourseQuiz = {

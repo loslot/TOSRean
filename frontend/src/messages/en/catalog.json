@@ -24,11 +24,6 @@
     "km": "Khmer",
     "en": "English"
   },
-  "lesson_type": {
-    "VIDEO": "Video",
-    "TEXT": "Text",
-    "CODE": "Code"
-  },
   "lessons": "{count, plural, one {# lesson} other {# lessons}}",
   "students": "{count, plural, one {# student} other {# students}}",
   "minutes": "{count} min",
@@ -42,21 +37,21 @@
   "joined": "Joined",
   "home": {
     "title": "Learn to code in Khmer, in your browser",
-    "text": "Short lessons, real exercises and an AI tutor that gives hints before answers. Nothing to install.",
+    "text": "Free tutorials with code you can run, video courses with a final quiz, and an AI tutor that gives hints before answers. Nothing to install.",
     "browse": "Browse courses",
     "playground": "Open the playground",
     "try": "Try it now",
-    "how": "How a course works",
+    "how": "How TOSRean works",
     "newest": "Newest courses",
     "all": "All courses",
     "steps": {
       "learn": {
         "title": "Learn",
-        "text": "Read a short lesson or watch a video."
+        "text": "Follow a free tutorial or watch a video course."
       },
       "practice": {
         "title": "Practice",
-        "text": "Write code and check it with tests right away."
+        "text": "Change the code in a tutorial, run it, then take the quiz."
       },
       "help": {
         "title": "Get help",
@@ -64,7 +59,7 @@
       },
       "prove": {
         "title": "Prove it",
-        "text": "Pass the final quiz and get a free certificate."
+        "text": "Watch all videos of a course, pass the final quiz and get a free certificate."
       }
     }
   },

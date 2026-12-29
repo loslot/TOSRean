@@ -17,19 +17,10 @@
   "continue": "Continue",
   "review": "Open again",
   "outline": "Lessons",
-  "type": {
-    "VIDEO": "Video",
-    "TEXT": "Text",
-    "CODE": "Code"
-  },
   "done": "Done",
   "quiz": "Final quiz",
   "quiz_locked": "Finish all lessons to start the quiz.",
   "no_lessons": "This course has no lessons yet.",
   "next_lesson": "Next lesson",
-  "complete": "Mark as done",
-  "start_again": "Back to the starter code",
-  "passed": "All tests passed!",
-  "submissions": "Earlier checks ({count})",
-  "tests_passed": "{passed} of {total} tests passed"
+  "complete": "Mark as done"
 }

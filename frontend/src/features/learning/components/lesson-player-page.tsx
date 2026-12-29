@@ -11,7 +11,6 @@ import { useApiError } from "@/lib/hooks";
 import { isSample } from "../api";
 import { useCompleteLesson, useLesson, useOutline } from "../hooks/use-learning";
 import type { LearningLesson, Outline } from "../types";
-import { CodeLesson } from "./code-lesson";
 import { CourseOutline } from "./course-outline";
 
 export function LessonPlayerPage({ courseId }: { courseId: number }) {
@@ -69,11 +68,7 @@ function CurrentLesson({ courseId, lessonId, onNext }: LessonProps) {
               <h1 className={`${title} min-w-0 break-words`}>{data.title}</h1>
               {data.is_completed && <span className={`${badge} ${tones.success}`}>{t("done")}</span>}
             </div>
-            {data.challenge ? (
-              <CodeLesson courseId={courseId} lesson={data} challenge={data.challenge} />
-            ) : (
-              <StudyLesson courseId={courseId} lesson={data} />
-            )}
+            <WatchLesson courseId={courseId} lesson={data} />
           </>
         )}
       </QueryView>
@@ -86,8 +81,8 @@ function CurrentLesson({ courseId, lessonId, onNext }: LessonProps) {
   );
 }
 
-/** A video or text lesson. The student marks it complete. */
-function StudyLesson({ courseId, lesson }: { courseId: number; lesson: LearningLesson }) {
+/** The video and the AI tutor. The student marks the lesson as done. */
+function WatchLesson({ courseId, lesson }: { courseId: number; lesson: LearningLesson }) {
   const t = useTranslations("learning");
   const errorMessage = useApiError();
   const complete = useCompleteLesson(courseId, lesson.id);

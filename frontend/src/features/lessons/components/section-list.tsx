@@ -89,10 +89,7 @@ export function SectionList({ course, selection, disabled, onSelect }: Props) {
                     onClick={() => onSelect({ sectionId: section.id, lesson })}
                   >
                     <span className="block break-words">{lesson.title}</span>
-                    <span className="text-xs font-normal text-muted">
-                      {t(`type.${lesson.type}`)}
-                      {lesson.is_preview && ` · ${t("free_preview")}`}
-                    </span>
+                    {lesson.is_preview && <span className="text-xs font-normal text-muted">{t("free_preview")}</span>}
                   </button>
                   {!disabled && (
                     <ConfirmButton

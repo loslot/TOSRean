@@ -26,7 +26,7 @@ export function TutorialListPage() {
               </Link>
             </h2>
             <p className="flex-1">{tutorial.summary[locale]}</p>
-            <p className={muted}>{t("steps", { count: tutorial.steps.length })}</p>
+            <p className={muted}>{t("steps", { count: tutorial.steps.length })} · {t("quiz")}</p>
           </li>
         ))}
       </ul>

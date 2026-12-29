@@ -38,3 +38,12 @@ export type AttemptReview = {
 
 export type BuilderQuiz = { id: number; title: string; quiz: CourseQuiz | null };
 export type Question = CourseQuiz["questions"][number];
+
+/** A question of a tutorial. The website has the answers, because the browser grades it. */
+export type PracticeQuestion = {
+  question: string;
+  options: string[];
+  /** The position of the correct option. */
+  correct: number;
+  explanation: string;
+};

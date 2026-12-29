@@ -17,7 +17,6 @@ export type CatalogCourse = {
 export type OutlineLesson = {
   id: number;
   title: string;
-  type: "VIDEO" | "TEXT" | "CODE";
   duration_minutes: number | null;
   is_preview: boolean;
 };

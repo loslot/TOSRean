@@ -1,6 +1,6 @@
 import { featureApi, queryString } from "@/lib/feature-api";
-import { sampleEnrollments, sampleLesson, sampleOutline, sampleSubmissions } from "./sample";
-import type { Enrollment, EnrollmentStatus, LearningLesson, Outline, Submission } from "./types";
+import { sampleEnrollments, sampleLesson, sampleOutline } from "./sample";
+import type { Enrollment, EnrollmentStatus, LearningLesson, Outline } from "./types";
 
 /** Change to true when backend/app/Features/Learning is finished. */
 const api = featureApi(false);
@@ -14,8 +14,3 @@ export const getOutline = (courseId: number) => api.get<Outline>(`/learn/${cours
 export const getLesson = (courseId: number, lessonId: number) =>
   api.get<LearningLesson>(`/learn/${courseId}/lessons/${lessonId}`, () => sampleLesson(lessonId));
 export const completeLesson = (courseId: number, lessonId: number) => api.send("POST", `/learn/${courseId}/lessons/${lessonId}/complete`);
-
-export const getSubmissions = (courseId: number, lessonId: number) =>
-  api.get<Submission[]>(`/learn/${courseId}/lessons/${lessonId}/submissions`, sampleSubmissions);
-export const submitCode = (courseId: number, lessonId: number, input: { code: string; passed_tests: number }) =>
-  api.send("POST", `/learn/${courseId}/lessons/${lessonId}/submissions`, input);

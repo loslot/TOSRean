@@ -1,16 +1,10 @@
-import type { CodeLanguage, CodeTest } from "@/features/playground";
-
-export type LessonType = "VIDEO" | "TEXT" | "CODE";
-
-/** What students and guests get. It never has the solution. */
-export type StudentLesson = {
+/** Every lesson is a YouTube video with optional notes. */
+export type VideoLesson = {
   id: number;
   title: string;
-  type: LessonType;
-  content: string | null;
   video_url: string | null;
+  content: string | null;
   duration_minutes: number | null;
-  challenge: { id: number; language: CodeLanguage; starter_code: string; tests: CodeTest[] } | null;
 };
 
 export type YouTubeVideo = {

@@ -35,10 +35,7 @@ export function CourseOutline({ outline, lessonId, onSelect }: Props) {
                   </span>
                   <span className="min-w-0 break-words">
                     {lesson.title}
-                    <span className="block text-xs font-normal text-muted">
-                      {t(`type.${lesson.type}`)}
-                      {lesson.is_completed && ` · ${t("done")}`}
-                    </span>
+                    {lesson.is_completed && <span className="block text-xs font-normal text-muted">{t("done")}</span>}
                   </span>
                 </button>
               </li>

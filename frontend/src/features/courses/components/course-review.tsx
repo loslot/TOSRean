@@ -72,16 +72,11 @@ function Review({ course }: { course: FullCourse }) {
   );
 }
 
-function Code({ children }: { children: string }) {
-  return <pre className={styles.code}>{children}</pre>;
-}
-
 function LessonReview({ lesson }: { lesson: CourseLesson }) {
-  const t = useTranslations("courses");
   return (
     <details className="border-b border-line last:border-b-0">
       <summary className={`${styles.focus} cursor-pointer rounded-sm px-3 py-2 hover:text-brand`}>
-        {lesson.title} <span className={styles.muted}>({t(`lesson_type.${lesson.type}`)})</span>
+        {lesson.title}
       </summary>
       <div className="space-y-2 px-3 pt-1 pb-4">
         {lesson.video_url && /^https:\/\//.test(lesson.video_url) && (
@@ -90,22 +85,6 @@ function LessonReview({ lesson }: { lesson: CourseLesson }) {
           </a>
         )}
         {lesson.content && <p className="whitespace-pre-wrap">{lesson.content}</p>}
-        {lesson.challenge && (
-          <>
-            <p className="text-sm font-medium">{t("starter_code")}</p>
-            <Code>{lesson.challenge.starter_code}</Code>
-            <p className="text-sm font-medium">{t("solution_code")}</p>
-            <Code>{lesson.challenge.solution_code}</Code>
-            <p className="text-sm font-medium">{t("tests")}</p>
-            <ul className="list-disc pl-5 text-sm">
-              {lesson.challenge.tests.map((test) => (
-                <li key={test.id}>
-                  {test.name}: <code className="break-all">{test.code}</code>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
       </div>
     </details>
   );

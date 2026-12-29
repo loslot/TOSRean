@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { QueryView, SampleNotice } from "@/components/ui/states";
 import { card, link, muted, primaryButton, title } from "@/components/ui/styles";
-import { CodeRunner } from "@/features/playground";
 import { isSample } from "../api";
 import { usePreview } from "../hooks/use-lessons";
-import type { StudentLesson } from "../types";
 import { LessonContent } from "./lesson-content";
 
 export function LessonPreviewPage({ lessonId }: { lessonId: number }) {
@@ -28,7 +25,6 @@ export function LessonPreviewPage({ lessonId }: { lessonId: number }) {
               <h1 className={title}>{data.title}</h1>
             </div>
             <LessonContent lesson={data} />
-            {data.challenge && <PreviewChallenge challenge={data.challenge} />}
             <div className={`${card} flex flex-wrap items-center justify-between gap-3`}>
               <p>{t("preview_end")}</p>
               <Link href="/register" className={primaryButton}>
@@ -40,9 +36,4 @@ export function LessonPreviewPage({ lessonId }: { lessonId: number }) {
       </QueryView>
     </main>
   );
-}
-
-function PreviewChallenge({ challenge }: { challenge: NonNullable<StudentLesson["challenge"]> }) {
-  const [code, setCode] = useState(challenge.starter_code);
-  return <CodeRunner language={challenge.language} code={code} onChange={setCode} tests={challenge.tests} />;
 }
