@@ -143,6 +143,7 @@ One person builds the backend and the frontend of each feature.
 | Playground | Piseth | - (frontend only) | `frontend/src/features/playground` |
 | Courses | Los | `backend/app/Features/Courses` | `frontend/src/features/courses` |
 | AiTutor | Los | `backend/app/Features/AiTutor` | `frontend/src/features/ai-tutor` |
+| Tutorials | Los | - (frontend only) | `frontend/src/features/tutorials` |
 | Lessons | Raksa | `backend/app/Features/Lessons` | `frontend/src/features/lessons` |
 | Billing | Raksa | `backend/app/Features/Billing` | `frontend/src/features/billing` |
 | Learning | Narin | `backend/app/Features/Learning` | `frontend/src/features/learning` |

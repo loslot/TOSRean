@@ -67,5 +67,10 @@
         "text": "Pass the final quiz and get a free certificate."
       }
     }
+  },
+  "access": {
+    "free": "Free",
+    "plus": "Plus",
+    "help": "Beginner courses are free. Intermediate and advanced courses need a <plans>Plus plan</plans>. New to code? Start with the <tutorials>free tutorials</tutorials>."
   }
 }

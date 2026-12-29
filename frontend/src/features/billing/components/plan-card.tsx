@@ -17,7 +17,12 @@ export function PlanCard({ plan, isCurrent, onChoose }: { plan: Plan; isCurrent:
         <span className="text-3xl font-bold tabular-nums">{formatRiel(plan.price_khr)}</span>
         {plan.duration_days && <span className="block text-sm text-muted">{t("days", { count: plan.duration_days })}</span>}
       </p>
-      <p className="flex-1">{t("ai_limit", { count: plan.ai_daily_limit })}</p>
+      <ul className="flex-1 list-disc space-y-1 pl-5">
+        <li>{t("includes.tutorials")}</li>
+        <li>{t("includes.free_courses")}</li>
+        {plan.code !== "FREE" && <li className="font-semibold">{t("includes.plus_courses")}</li>}
+        <li>{t("ai_limit", { count: plan.ai_daily_limit })}</li>
+      </ul>
       {plan.price_khr > 0 && (
         <button type="button" className={primaryButton} onClick={onChoose}>
           {isCurrent ? t("extend") : t("choose")}

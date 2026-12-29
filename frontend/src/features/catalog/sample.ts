@@ -10,6 +10,7 @@ const COURSES: CatalogCourse[] = [
   { id: 1, title: "JavaScript សម្រាប់អ្នកចាប់ផ្ដើម", slug: "javascript-basics", short_description: "Variables, conditions, loops and functions, with a small exercise in every lesson.", thumbnail_url: null, level: "BEGINNER", language: "km", category: js, instructor, lessons_count: 4, students_count: 24 },
   { id: 2, title: "Build your first web page", slug: "first-web-page", short_description: "Write HTML and CSS, and finish with a page about yourself.", thumbnail_url: null, level: "BEGINNER", language: "en", category: web, instructor, lessons_count: 6, students_count: 41 },
   { id: 3, title: "Python: work with data", slug: "python-data", short_description: "Lists, dictionaries and files. For students who know the basics.", thumbnail_url: null, level: "INTERMEDIATE", language: "en", category: python, instructor, lessons_count: 8, students_count: 12 },
+  { id: 4, title: "JavaScript: build a real app", slug: "javascript-app", short_description: "Work with an API, organize your code and publish a finished project.", thumbnail_url: null, level: "ADVANCED", language: "en", category: js, instructor, lessons_count: 12, students_count: 7 },
 ];
 
 /** Newest is the order of the list. */

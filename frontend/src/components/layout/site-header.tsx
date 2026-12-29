@@ -7,6 +7,7 @@ import { focus, secondaryButton } from "@/components/ui/styles";
 import { LOCALES, saveLocale } from "@/lib/locale";
 
 const LINKS = [
+  { href: "/tutorials", label: "tutorials" },
   { href: "/courses", label: "courses" },
   { href: "/playground", label: "playground" },
   { href: "/plans", label: "plans" },

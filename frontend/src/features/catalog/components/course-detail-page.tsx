@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { QueryView, SampleNotice } from "@/components/ui/states";
 import { badge, card, link, muted, page, title, tones } from "@/components/ui/styles";
-import { CourseCover } from "@/features/courses";
+import { PlusGate } from "@/features/billing";
+import { CourseCover, requiresPlus } from "@/features/courses";
 import { EnrollButton } from "@/features/learning";
 import { isSample } from "../api";
 import { useCatalogCourse } from "../hooks/use-catalog";
 import type { CatalogCourseDetail } from "../types";
+import { AccessBadge } from "./access-badge";
 
 export function CourseDetailPage({ slug }: { slug: string }) {
   const t = useTranslations("catalog");
@@ -70,7 +72,14 @@ function Detail({ course }: { course: CatalogCourseDetail }) {
       </div>
       <aside className={`${card} order-first space-y-4 lg:sticky lg:top-6 lg:order-none`}>
         <CourseCover url={course.thumbnail_url} className="w-full" />
-        <EnrollButton courseId={course.id} />
+        <AccessBadge level={course.level} />
+        {requiresPlus(course.level) ? (
+          <PlusGate>
+            <EnrollButton courseId={course.id} />
+          </PlusGate>
+        ) : (
+          <EnrollButton courseId={course.id} />
+        )}
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
           <dt className="text-muted">{t("filter.category")}</dt>
           <dd>{locale === "km" ? course.category.name_km : course.category.name_en}</dd>

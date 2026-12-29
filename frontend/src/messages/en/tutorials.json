@@ -1,0 +1,14 @@
+{
+  "title": "Free tutorials",
+  "help": "Short steps with code you can change and run. No account needed.",
+  "free": "Free",
+  "steps": "{count, plural, one {# step} other {# steps}}",
+  "back": "All tutorials",
+  "outline": "Steps",
+  "step_of": "Step {step} of {total}",
+  "previous": "Previous",
+  "next": "Next step",
+  "reset": "Back to the example",
+  "next_courses": "Want exercises, a quiz and a certificate? Beginner courses are free too.",
+  "browse": "Browse courses"
+}

@@ -3,7 +3,7 @@ import { getRequestConfig } from "next-intl/server";
 
 const FEATURES = [
   "common", "auth", "users", "catalog", "playground", "courses", "ai-tutor",
-  "lessons", "billing", "learning", "certificates", "badges", "quiz",
+  "lessons", "billing", "learning", "certificates", "badges", "quiz", "tutorials",
 ];
 
 /** The language comes from the "locale" cookie. Each message file is one namespace: useTranslations("courses"). */

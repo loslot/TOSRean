@@ -1,5 +1,8 @@
 export type CourseStatus = "DRAFT" | "PENDING" | "PUBLISHED" | "REJECTED";
 export type CourseLevel = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+/** Beginner courses are free, other courses need a Plus plan. Same rule as CourseLevel::requiresPlus() in the backend. */
+export const requiresPlus = (level: CourseLevel) => level !== "BEGINNER";
+
 export type CourseLanguage = "km" | "en";
 
 export type Category = { id: number; name_km: string; name_en: string; slug?: string };

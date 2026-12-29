@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { focus, muted } from "@/components/ui/styles";
 import { CourseCover } from "@/features/courses";
 import type { CatalogCourse } from "../types";
+import { AccessBadge } from "./access-badge";
 
 export function CourseCard({ course }: { course: CatalogCourse }) {
   const t = useTranslations("catalog");
@@ -13,6 +14,9 @@ export function CourseCard({ course }: { course: CatalogCourse }) {
     <article className="relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface hover:border-brand">
       <CourseCover url={course.thumbnail_url} className="w-full rounded-b-none" />
       <div className="flex flex-1 flex-col gap-2 p-4">
+        <div>
+          <AccessBadge level={course.level} />
+        </div>
         <h3 className="font-semibold break-words">
           {/* The link covers the whole card. */}
           <Link href={`/courses/${course.slug}`} className={`${focus} rounded-sm after:absolute after:inset-0`}>
