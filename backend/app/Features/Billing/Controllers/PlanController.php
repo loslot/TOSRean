@@ -2,17 +2,23 @@
 
 namespace App\Features\Billing\Controllers;
 
+use App\Features\Billing\Resources\PlanResource;
+use App\Features\Billing\Resources\SubscriptionResource;
+use App\Features\Billing\Services\PlanService;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class PlanController extends Controller
 {
+    public function __construct(private readonly PlanService $plans) {}
+
     public function index()
     {
-        abort(501, 'Not implemented');
+        return PlanResource::collection($this->plans->list());
     }
 
-    public function mySubscription()
+    public function mySubscription(Request $request): SubscriptionResource
     {
-        abort(501, 'Not implemented');
+        return new SubscriptionResource($this->plans->current($request->user()->id));
     }
 }

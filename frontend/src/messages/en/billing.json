@@ -8,14 +8,12 @@
   "extend": "Extend",
   "ends": "Your plan ends on {date}.",
   "my_payments": "My payments",
-  "pay_title": "Pay for {plan}",
-  "close": "Close",
   "step_scan": "Scan the KHQR code with your bank app and pay {amount}.",
   "step_number": "Copy the transaction number from your bank app.",
   "step_wait": "An admin checks the payment, then your plan starts.",
+  "khqr_alt": "KHQR code for the payment",
   "no_khqr": "The KHQR code is not added yet. Do not pay now.",
   "send": "Send for checking",
-  "sent": "Sent. An admin will check your payment.",
   "reference": "Transaction number",
   "reference_help": "From the receipt in your bank app.",
   "once": "Each transaction number works once.",
@@ -40,5 +38,49 @@
   },
   "get_plus": "Get Plus",
   "plus_needed": "This course needs a Plus plan.",
-  "checking": "Checking your plan"
+  "checking": "Checking your plan",
+  "forever": "forever",
+  "semester_offer": "5 months for the price of 4",
+  "plan": "Plan",
+  "amount": "Amount",
+  "date": "Date",
+  "student": "Student",
+  "length": "Length",
+  "total": "Total",
+  "day_count": "{count} days",
+  "checkout": "Checkout",
+  "choose_method": "Choose a payment method",
+  "khqr_help": "Scan with any bank app that supports KHQR",
+  "card": "Credit or debit card",
+  "soon": "Coming soon",
+  "continue_khqr": "Continue with KHQR",
+  "summary": "Order summary",
+  "change_plan": "Change plan",
+  "back_to_plans": "Back to plans",
+  "back_to_checkout": "Back to checkout",
+  "pay_khqr": "Pay with KHQR",
+  "no_plan": "This plan cannot be bought.",
+  "students_only": "Only student accounts can pay for a plan. You can look around here.",
+  "login_first": "Log in with a student account to pay.",
+  "login": "Log in",
+  "step_open": "Open your bank app.",
+  "save_qr": "Save QR image",
+  "receipt": "Receipt",
+  "start_learning": "Start learning",
+  "view_plan": "View my plan",
+  "try_again": "Try again",
+  "result": {
+    "PENDING": {
+      "title": "Waiting for confirmation",
+      "help": "An admin is checking your payment. This page updates by itself, and you can also leave it."
+    },
+    "CONFIRMED": {
+      "title": "Plus is active",
+      "help": "Your payment is confirmed."
+    },
+    "REJECTED": {
+      "title": "Payment not found",
+      "help": "The admin could not find this payment. Check the transaction number and send it again."
+    }
+  }
 }

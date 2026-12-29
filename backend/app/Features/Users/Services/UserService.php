@@ -2,6 +2,7 @@
 
 namespace App\Features\Users\Services;
 
+use App\Features\Billing\Services\PlanService;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
@@ -9,6 +10,8 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 class UserService
 {
     public const PER_PAGE = 12;
+
+    public function __construct(private readonly PlanService $plans) {}
 
     /** @param array{role?: ?string, status?: ?string, q?: ?string} $filters */
     public function list(array $filters): LengthAwarePaginator
@@ -40,13 +43,11 @@ class UserService
         return $user;
     }
 
-    /**
-     * TODO: read the active subscription when the Billing tables exist. Until then everybody is on Free.
-     *
-     * @return array{name: string, ends_at: ?string}
-     */
+    /** @return array{name: string, ends_at: ?string} */
     public function currentPlan(User $user): array
     {
-        return ['name' => 'Free', 'ends_at' => null];
+        ['plan' => $plan, 'ends_at' => $endsAt] = $this->plans->current($user->id);
+
+        return ['name' => $plan->name, 'ends_at' => $endsAt?->toJSON()];
     }
 }

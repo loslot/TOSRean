@@ -4,16 +4,16 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Field, Form, useZodForm } from "@/components/ui/form";
-import { card, errorText, focus, link, muted } from "@/components/ui/styles";
+import { enter, errorText, muted, secondaryButton } from "@/components/ui/styles";
 import { useApiError } from "@/lib/hooks";
-import { addSection, deleteLesson, deleteSection, updateSection, type EditorCourse } from "../api";
+import { addSection, deleteLesson, deleteSection, moveLesson, updateSection, type EditorCourse } from "../api";
 import { useEditorAction } from "../hooks/use-lessons";
 import { sectionSchema } from "../schemas";
 import type { Selection } from "./lesson-editor-page";
+import { LessonRow } from "./lesson-row";
+import { MoveButtons, smallButton } from "./move-buttons";
 
 type Props = { course: EditorCourse; selection: Selection | null; disabled: boolean; onSelect: (selection: Selection | null) => void };
-
-const smallButton = `min-h-8 rounded-md px-2 text-sm text-muted hover:bg-brand-soft hover:text-foreground disabled:opacity-40 ${focus}`;
 
 export function SectionList({ course, selection, disabled, onSelect }: Props) {
   const t = useTranslations("lessons");
@@ -22,45 +22,45 @@ export function SectionList({ course, selection, disabled, onSelect }: Props) {
   const [renaming, setRenaming] = useState<number | null>(null);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
+      {course.sections.length === 0 && (
+        <div className="space-y-1 rounded-lg bg-brand-soft p-5">
+          <h2 className="font-semibold">{t("start_title")}</h2>
+          <p className={muted}>{t("start_help")}</p>
+        </div>
+      )}
       {course.sections.map((section, index) => (
-        <section key={section.id} className="rounded-lg border border-line bg-surface">
-          <div className="space-y-2 border-b border-line p-3">
+        <section key={section.id} className={`${enter} overflow-hidden rounded-lg border border-line bg-surface`}>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-background px-4 py-3">
             {renaming === section.id ? (
-              <SectionForm
-                title={section.title}
-                submitLabel={t("save")}
-                onSave={async (title) => {
-                  await action.mutateAsync(() => updateSection(section.id, { title }));
-                  setRenaming(null);
-                }}
-              />
+              <div className="w-full">
+                <SectionForm
+                  title={section.title}
+                  submitLabel={t("save")}
+                  onSave={async (title) => {
+                    await action.mutateAsync(() => updateSection(section.id, { title }));
+                    setRenaming(null);
+                  }}
+                />
+              </div>
             ) : (
-              <h2 className="px-2 font-semibold break-words">{section.title}</h2>
+              <div className="min-w-0">
+                <h2 className="font-semibold break-words">{section.title}</h2>
+                <p className="text-xs text-muted">{t("lessons_count", { count: section.lessons.length })}</p>
+              </div>
             )}
             {!disabled && (
-              <div className="flex flex-wrap gap-1">
+              <div className="ml-auto flex">
                 <button type="button" className={smallButton} onClick={() => setRenaming(renaming === section.id ? null : section.id)}>
                   {renaming === section.id ? t("cancel") : t("rename")}
                 </button>
-                <button
-                  type="button"
-                  className={smallButton}
-                  disabled={index === 0 || action.isPending}
-                  aria-label={t("move_up", { title: section.title })}
-                  onClick={() => action.mutate(() => updateSection(section.id, { position: index }))}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  className={smallButton}
-                  disabled={index === course.sections.length - 1 || action.isPending}
-                  aria-label={t("move_down", { title: section.title })}
-                  onClick={() => action.mutate(() => updateSection(section.id, { position: index + 2 }))}
-                >
-                  ↓
-                </button>
+                <MoveButtons
+                  title={section.title}
+                  index={index}
+                  count={course.sections.length}
+                  disabled={action.isPending}
+                  onMove={(position) => action.mutate(() => updateSection(section.id, { position }))}
+                />
                 <ConfirmButton
                   label={t("delete")}
                   title={t("delete_section", { title: section.title })}
@@ -76,45 +76,35 @@ export function SectionList({ course, selection, disabled, onSelect }: Props) {
               </div>
             )}
           </div>
-          <ul className="p-2">
-            {section.lessons.map((lesson) => {
+          {section.lessons.length === 0 && <p className={`${muted} px-4 pt-4`}>{t("no_lessons")}</p>}
+          <ol className="divide-y divide-line">
+            {section.lessons.map((lesson, lessonIndex) => {
               const isOpen = selection?.lesson?.id === lesson.id;
               return (
-                <li key={lesson.id} className="flex items-center">
-                  <button
-                    type="button"
-                    disabled={disabled}
-                    aria-pressed={isOpen}
-                    className={`min-w-0 flex-1 rounded-md px-2 py-2 text-left text-sm enabled:hover:bg-brand-soft aria-pressed:bg-brand-soft aria-pressed:font-semibold aria-pressed:text-brand ${focus}`}
-                    onClick={() => onSelect({ sectionId: section.id, lesson })}
-                  >
-                    <span className="block break-words">{lesson.title}</span>
-                    {lesson.is_preview && <span className="text-xs font-normal text-muted">{t("free_preview")}</span>}
-                  </button>
-                  {!disabled && (
-                    <ConfirmButton
-                      label={t("delete")}
-                      title={t("delete_lesson", { title: lesson.title })}
-                      danger
-                      className={smallButton}
-                      onConfirm={async () => {
-                        await action.mutateAsync(() => deleteLesson(lesson.id));
-                        if (isOpen) onSelect(null);
-                      }}
-                    />
-                  )}
-                </li>
+                <LessonRow
+                  key={lesson.id}
+                  lesson={lesson}
+                  index={lessonIndex}
+                  count={section.lessons.length}
+                  isOpen={isOpen}
+                  disabled={disabled}
+                  isBusy={action.isPending}
+                  onOpen={() => onSelect({ sectionId: section.id, lesson })}
+                  onMove={(position) => action.mutate(() => moveLesson(lesson.id, position))}
+                  onDelete={async () => {
+                    await action.mutateAsync(() => deleteLesson(lesson.id));
+                    if (isOpen) onSelect(null);
+                  }}
+                />
               );
             })}
-          </ul>
+          </ol>
           {!disabled && (
-            <button
-              type="button"
-              className={`${link} mx-4 mb-4 text-sm`}
-              onClick={() => onSelect({ sectionId: section.id, lesson: null })}
-            >
-              {t("add_lesson")}
-            </button>
+            <div className="p-4">
+              <button type="button" className={secondaryButton} onClick={() => onSelect({ sectionId: section.id, lesson: null })}>
+                + {t("add_lesson")}
+              </button>
+            </div>
           )}
         </section>
       ))}
@@ -122,12 +112,9 @@ export function SectionList({ course, selection, disabled, onSelect }: Props) {
         {action.isError && errorMessage(action.error)}
       </p>
       {!disabled && (
-        <section className={card}>
-          <SectionForm
-            title=""
-            submitLabel={t("add_section")}
-            onSave={(title) => action.mutateAsync(() => addSection(course.id, title))}
-          />
+        <section className="rounded-lg border-2 border-dashed border-line p-5">
+          <h2 className="mb-3 font-semibold">{t("new_section")}</h2>
+          <SectionForm title="" submitLabel={t("add_section")} onSave={(title) => action.mutateAsync(() => addSection(course.id, title))} />
         </section>
       )}
     </div>

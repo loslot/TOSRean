@@ -4,5 +4,5 @@ export { SectionList } from "./components/section-list";
 export { LessonForm } from "./components/lesson-form";
 export { YoutubePicker } from "./components/youtube-picker";
 export { LessonContent } from "./components/lesson-content";
-export { SAMPLE_LESSONS, sampleFullCourse } from "./sample";
+export { SAMPLE_LESSONS } from "./sample";
 export type { VideoLesson } from "./types";

@@ -11,7 +11,7 @@ export const lessonSchema = z.object({
   title,
   video_url: z.string().trim().refine((link) => youtubeId(link) !== null, "youtube"),
   duration_minutes: z.string().trim().regex(/^\d{0,3}$/, "number"),
-  content: z.string().trim(),
+  content: z.string().trim().max(10000, "too_long"),
   is_preview: z.boolean(),
 });
 

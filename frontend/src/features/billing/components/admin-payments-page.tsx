@@ -3,23 +3,25 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { ConfirmButton } from "@/components/ui/confirm-button";
-import { Empty, Pager, QueryView, SampleNotice, Tabs } from "@/components/ui/states";
-import { areaPage, card, dangerButton, muted, primaryButton, title } from "@/components/ui/styles";
+import { Empty, Pager, QueryView, Tabs } from "@/components/ui/states";
+import { areaPage, dangerButton, enter, muted, primaryButton, title } from "@/components/ui/styles";
 import { formatDate, formatRiel } from "@/lib/utils";
-import { isSample } from "../api";
 import { useAdminPayments, useReviewPayment } from "../hooks/use-billing";
 import { PAYMENT_STATUSES } from "../schemas";
 import type { Payment, PaymentStatus as Status } from "../types";
 import { PaymentStatus } from "./payment-status";
 
+/** Rows with columns on wide screens, cards on phones. */
+const row = "grid gap-x-4 gap-y-2 px-5 lg:grid-cols-[1.7fr_1fr_0.8fr_1.2fr_0.9fr_11rem] lg:items-center";
+
 export function AdminPaymentsPage() {
   const t = useTranslations("billing");
   const [filter, setFilter] = useState<{ status: Status; page: number }>({ status: "PENDING", page: 1 });
   const payments = useAdminPayments(filter.status, filter.page);
+  const waiting = useAdminPayments("PENDING", 1).data?.meta.total;
 
   return (
     <main className={areaPage}>
-      <SampleNotice show={isSample} />
       <div className="space-y-1">
         <h1 className={title}>{t("payments")}</h1>
         <p className={muted}>{t("payments_help")}</p>
@@ -27,20 +29,34 @@ export function AdminPaymentsPage() {
       <Tabs
         label={t("filter")}
         value={filter.status}
-        options={PAYMENT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }))}
+        options={PAYMENT_STATUSES.map((value) => ({
+          value,
+          label: value === "PENDING" && waiting ? `${t("status.PENDING")} (${waiting})` : t(`status.${value}`),
+        }))}
         onChange={(status) => setFilter({ status, page: 1 })}
       />
       <QueryView query={payments}>
         {({ data, meta }) => (
-          <>
+          <div key={`${filter.status}-${filter.page}`} className={`${enter} space-y-6`}>
             {data.length === 0 && <Empty>{t("no_payments")}</Empty>}
-            <ul className="space-y-3">
-              {data.map((payment) => (
-                <PaymentRow key={payment.id} payment={payment} />
-              ))}
-            </ul>
+            {data.length > 0 && (
+              <div className="overflow-hidden rounded-lg border border-line bg-surface text-sm">
+                <div aria-hidden className={`${row} max-lg:hidden border-b border-line bg-background py-3 text-muted`}>
+                  <span>{t("student")}</span>
+                  <span>{t("plan")}</span>
+                  <span>{t("amount")}</span>
+                  <span>{t("reference")}</span>
+                  <span>{t("date")}</span>
+                </div>
+                <ul className="divide-y divide-line">
+                  {data.map((payment) => (
+                    <PaymentRow key={payment.id} payment={payment} />
+                  ))}
+                </ul>
+              </div>
+            )}
             <Pager meta={meta} onPage={(page) => setFilter((old) => ({ ...old, page }))} />
-          </>
+          </div>
         )}
       </QueryView>
     </main>
@@ -58,20 +74,17 @@ function PaymentRow({ payment }: { payment: Payment }) {
   );
 
   return (
-    <li className={`${card} flex flex-wrap items-center gap-4`}>
-      <div className="min-w-60 flex-1 space-y-1">
-        <p className="font-semibold">{payment.user?.full_name}</p>
-        <p className={muted}>{payment.user?.email}</p>
-        <p className="text-sm">
-          {payment.plan.name} · {formatDate(payment.created_at, locale)}
-        </p>
+    <li className={`${row} py-4`}>
+      <div className="min-w-0">
+        <p className="font-semibold break-words">{payment.user?.full_name}</p>
+        <p className="break-all text-muted">{payment.user?.email}</p>
       </div>
-      <div className="min-w-40">
-        <p className="text-lg font-semibold tabular-nums">{formatRiel(payment.amount_khr)}</p>
-        <p className="font-mono text-sm text-muted">{payment.bank_reference}</p>
-      </div>
+      <span>{payment.plan.name}</span>
+      <span className="font-semibold tabular-nums">{formatRiel(payment.amount_khr)}</span>
+      <span className="font-mono break-all text-muted">{payment.bank_reference}</span>
+      <span className="text-muted">{formatDate(payment.created_at, locale)}</span>
       {payment.status === "PENDING" ? (
-        <div className="flex gap-2">
+        <div className="flex gap-2 lg:justify-end">
           <ConfirmButton
             label={t("confirm")}
             title={t("confirm_title")}
@@ -92,7 +105,9 @@ function PaymentRow({ payment }: { payment: Payment }) {
           </ConfirmButton>
         </div>
       ) : (
-        <PaymentStatus status={payment.status} />
+        <span className="lg:text-right">
+          <PaymentStatus status={payment.status} />
+        </span>
       )}
     </li>
   );

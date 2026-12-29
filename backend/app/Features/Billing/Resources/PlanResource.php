@@ -9,7 +9,6 @@ class PlanResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        // TODO
-        return [];
+        return $this->resource->only(['id', 'code', 'name', 'price_khr', 'duration_days', 'ai_daily_limit']);
     }
 }

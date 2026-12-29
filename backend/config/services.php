@@ -33,6 +33,10 @@ return [
         'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
     ],
 
+    'youtube' => [
+        'key' => env('YOUTUBE_API_KEY'),
+    ],
+
     'keycloak' => [
         'client_id' => env('KEYCLOAK_CLIENT_ID', 'tosrean-api'),
         'client_secret' => env('KEYCLOAK_CLIENT_SECRET'),

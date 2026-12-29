@@ -4,10 +4,16 @@ namespace App\Providers;
 
 use App\Features\AiTutor\Services\AiClient;
 use App\Features\AiTutor\Services\GeminiClient;
+use App\Features\Billing\Policies\PaymentPolicy;
 use App\Features\Courses\Policies\CoursePolicy;
+use App\Features\Lessons\Policies\LessonPolicy;
+use App\Features\Lessons\Policies\SectionPolicy;
 use App\Features\Quiz\Policies\QuizPolicy;
 use App\Features\Users\Policies\UserPolicy;
 use App\Models\Course;
+use App\Models\CourseSection;
+use App\Models\Lesson;
+use App\Models\Payment;
 use App\Models\Quiz;
 use App\Models\User;
 use Dedoc\Scramble\Scramble;
@@ -36,6 +42,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Course::class, CoursePolicy::class);
+        Gate::policy(CourseSection::class, SectionPolicy::class);
+        Gate::policy(Lesson::class, LessonPolicy::class);
+        Gate::policy(Payment::class, PaymentPolicy::class);
         Gate::policy(Quiz::class, QuizPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
 

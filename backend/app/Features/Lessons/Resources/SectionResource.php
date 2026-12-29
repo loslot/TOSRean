@@ -9,7 +9,6 @@ class SectionResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        // TODO
-        return [];
+        return $this->resource->only(['id', 'title', 'position']);
     }
 }

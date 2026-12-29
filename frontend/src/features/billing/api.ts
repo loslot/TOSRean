@@ -1,17 +1,16 @@
-import { featureApi, queryString } from "@/lib/feature-api";
-import { sampleAdminPayments, samplePayments, samplePlans, sampleSubscription } from "./sample";
+import { apiFetch, type Paginated } from "@/lib/api-client";
+import { queryString } from "@/lib/feature-api";
 import type { Payment, PaymentStatus, Plan, Subscription } from "./types";
 
-/** Change to true when backend/app/Features/Billing is finished. */
-const api = featureApi(false);
-export const isSample = api.isSample;
+const get = <T>(path: string) => apiFetch<{ data: T }>(path).then((response) => response.data);
 
-export const getPlans = () => api.get<Plan[]>("/plans", samplePlans);
-export const getSubscription = () => api.get<Subscription>("/my/subscription", sampleSubscription);
-export const getPayments = () => api.get<Payment[]>("/my/payments", samplePayments);
+export const getPlans = () => get<Plan[]>("/plans");
+export const getSubscription = () => get<Subscription>("/my/subscription");
+export const getPayments = () => get<Payment[]>("/my/payments");
 /** The server sets the price. */
-export const sendPayment = (input: { plan_id: number; bank_reference: string }) => api.send("POST", "/payments", input);
+export const sendPayment = (body: { plan_id: number; bank_reference: string }) =>
+  apiFetch<{ data: Payment }>("/payments", { method: "POST", body }).then((response) => response.data);
 
 export const getAdminPayments = (status: PaymentStatus, page: number) =>
-  api.getPage<Payment>(`/admin/payments${queryString({ status, page })}`, () => sampleAdminPayments(status));
-export const reviewPayment = (id: number, action: "confirm" | "reject") => api.send("POST", `/admin/payments/${id}/${action}`);
+  apiFetch<Paginated<Payment>>(`/admin/payments${queryString({ status, page })}`);
+export const reviewPayment = (id: number, action: "confirm" | "reject") => apiFetch(`/admin/payments/${id}/${action}`, { method: "POST" });

@@ -1,26 +1,27 @@
 import type { FullCourse } from "@/features/courses";
-import { featureApi, queryString } from "@/lib/feature-api";
-import { sampleFullCourse, samplePreview } from "./sample";
+import { apiFetch } from "@/lib/api-client";
+import { queryString } from "@/lib/feature-api";
 import { lessonBody, type LessonFormResult } from "./schemas";
 import type { VideoLesson, YouTubeVideo } from "./types";
 
-/** Change to true when backend/app/Features/Lessons is finished. */
-const api = featureApi(false);
-export const isSample = api.isSample;
+const get = <T>(path: string) => apiFetch<{ data: T }>(path).then((response) => response.data);
 
-export const getPreview = (id: number) => api.get<VideoLesson>(`/lessons/${id}/preview`, () => samplePreview(id));
+export const getPreview = (id: number) => get<VideoLesson>(`/lessons/${id}/preview`);
 
 export type EditorCourse = Pick<FullCourse, "id" | "title" | "status" | "sections">;
-export const getEditorCourse = (id: number) => api.get<EditorCourse>(`/instructor/courses/${id}`, () => sampleFullCourse(id));
+export const getEditorCourse = (id: number) => get<EditorCourse>(`/instructor/courses/${id}`);
 
-export const addSection = (courseId: number, title: string) => api.send("POST", `/instructor/courses/${courseId}/sections`, { title });
-export const updateSection = (id: number, input: { title?: string; position?: number }) => api.send("PUT", `/instructor/sections/${id}`, input);
-export const deleteSection = (id: number) => api.send("DELETE", `/instructor/sections/${id}`);
+export const addSection = (courseId: number, title: string) =>
+  apiFetch(`/instructor/courses/${courseId}/sections`, { method: "POST", body: { title } });
+export const updateSection = (id: number, body: { title?: string; position?: number }) =>
+  apiFetch(`/instructor/sections/${id}`, { method: "PUT", body });
+export const deleteSection = (id: number) => apiFetch(`/instructor/sections/${id}`, { method: "DELETE" });
 
 export const addLesson = (sectionId: number, input: LessonFormResult) =>
-  api.send("POST", `/instructor/sections/${sectionId}/lessons`, lessonBody(input));
-export const updateLesson = (id: number, input: LessonFormResult) => api.send("PUT", `/instructor/lessons/${id}`, lessonBody(input));
-export const deleteLesson = (id: number) => api.send("DELETE", `/instructor/lessons/${id}`);
+  apiFetch(`/instructor/sections/${sectionId}/lessons`, { method: "POST", body: lessonBody(input) });
+export const updateLesson = (id: number, input: LessonFormResult) =>
+  apiFetch(`/instructor/lessons/${id}`, { method: "PUT", body: lessonBody(input) });
+export const moveLesson = (id: number, position: number) => apiFetch(`/instructor/lessons/${id}`, { method: "PUT", body: { position } });
+export const deleteLesson = (id: number) => apiFetch(`/instructor/lessons/${id}`, { method: "DELETE" });
 
-export const checkVideo = (url: string) =>
-  api.get<YouTubeVideo | null>(`/instructor/youtube/video${queryString({ url })}`, () => null);
+export const checkVideo = (url: string) => get<YouTubeVideo>(`/instructor/youtube/video${queryString({ url })}`);

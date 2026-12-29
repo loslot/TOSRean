@@ -32,8 +32,8 @@ export function LessonForm({ selection, onDone }: { selection: Selection; onDone
         onDone();
       }}
     >
-      <Field form={form} name="title" label={t("lesson_title")} />
       <YoutubePicker form={form} />
+      <Field form={form} name="title" label={t("lesson_title")} />
       <Field form={form} name="duration_minutes" type="number" label={t("minutes")} />
       <Field form={form} name="content" rows={5} label={t("notes")} />
       <Field form={form} name="is_preview" type="checkbox" label={t("is_preview")} />

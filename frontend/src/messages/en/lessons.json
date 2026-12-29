@@ -9,7 +9,6 @@
   "locked": "This course is waiting for approval. You cannot edit it now.",
   "edit_lesson": "Edit lesson",
   "add_lesson": "Add lesson",
-  "choose_lesson": "Choose a lesson to edit, or add a new one.",
   "save": "Save",
   "cancel": "Cancel",
   "delete": "Delete",
@@ -27,6 +26,17 @@
   "is_preview": "Guests can open this lesson for free",
   "video_url": "YouTube link",
   "check_video": "Check video",
+  "video_not_found": "YouTube does not have this video. Check the link.",
   "cannot_embed": "The owner of this video does not allow it on other websites. Choose another video.",
-  "notes": "Notes under the video (optional)"
+  "notes": "Notes under the video (optional)",
+  "help": "Group your videos in sections. Students see them in this order.",
+  "sections_count": "{count, plural, one {# section} other {# sections}}",
+  "lessons_count": "{count, plural, one {# lesson} other {# lessons}}",
+  "start_title": "Start with your first section",
+  "start_help": "A section is a group of lessons, for example “Start here”. Add one below, then add your YouTube videos to it.",
+  "no_lessons": "No lessons here yet.",
+  "close": "Close",
+  "new_section": "New section",
+  "video_help": "The title is filled in when you check the video.",
+  "checking": "Checking…"
 }
