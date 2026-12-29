@@ -67,5 +67,8 @@
     "free": "Free",
     "plus": "Plus",
     "help": "Beginner courses are free. Intermediate and advanced courses need a <plans>Plus plan</plans>. New to code? Start with the <tutorials>free tutorials</tutorials>."
-  }
+  },
+  "no_courses": "There are no courses yet. Come back soon.",
+  "clear_filters": "Clear filters",
+  "no_lessons": "The lessons are not ready yet."
 }

@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { QueryView, SampleNotice } from "@/components/ui/states";
+import { QueryView } from "@/components/ui/states";
 import { card, link, muted, page, title } from "@/components/ui/styles";
 import { PlusGate } from "@/features/billing";
 import { CourseCover, requiresPlus } from "@/features/courses";
 import { EnrollButton } from "@/features/learning";
-import { isSample } from "../api";
 import { useCatalogCourse } from "../hooks/use-catalog";
 import type { CatalogCourseDetail } from "../types";
 import { AccessBadge } from "./access-badge";
@@ -17,7 +16,6 @@ export function CourseDetailPage({ slug }: { slug: string }) {
   const course = useCatalogCourse(slug);
   return (
     <main className={page}>
-      <SampleNotice show={isSample} />
       <Link href="/courses" className={`${link} text-sm`}>
         {t("back")}
       </Link>
@@ -44,6 +42,7 @@ function Detail({ course }: { course: CatalogCourseDetail }) {
         )}
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">{t("content")}</h2>
+          {course.sections.length === 0 && <p className={muted}>{t("no_lessons")}</p>}
           {course.sections.map((section) => (
             <div key={section.id} className="rounded-lg border border-line bg-surface">
               <h3 className="border-b border-line px-4 py-3 font-semibold">{section.title}</h3>

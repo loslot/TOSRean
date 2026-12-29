@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { muted, primaryButton, secondaryButton } from "@/components/ui/styles";
 import { useIsBrowser } from "@/lib/hooks";
-import { useRunner } from "../hooks/use-playground";
+import { useRunError, useRunner } from "../hooks/use-playground";
 import type { CodeLanguage, CodeTest, RunResult } from "../types";
 import { CodeOutput } from "./code-output";
 import { HtmlPreview } from "./html-preview";
@@ -35,6 +35,7 @@ export function CodeRunner({ language, code, onChange, tests = [], height, onRes
   const t = useTranslations("playground");
   const { frame, isReady, onFrameLoad, isRunning, run } = useRunner();
   const isBrowser = useIsBrowser();
+  const errorText = useRunError();
   const [result, setResult] = useState<RunResult | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const isDisabled = !isReady || isRunning;
@@ -62,7 +63,7 @@ export function CodeRunner({ language, code, onChange, tests = [], height, onRes
       </div>
       {language === "python" && <p className={muted}>{t("python_help")}</p>}
       {language === "html" ? preview !== null && <HtmlPreview code={preview} /> : <CodeOutput result={result} />}
-      {language === "html" && result?.error && <p className="text-sm text-danger">{result.error}</p>}
+      {language === "html" && result?.error && <p className="text-sm text-danger">{errorText(result.error)}</p>}
       {result && <TestResults results={result.results} />}
       {/* Never add allow-same-origin: student code must not reach the login cookie.
           In the HTML of the server it could load before React listens to onLoad. */}

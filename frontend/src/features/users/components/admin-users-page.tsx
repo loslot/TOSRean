@@ -2,13 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { Dialog } from "@/components/ui/dialog";
-import { Empty, Pager, QueryView, SampleNotice } from "@/components/ui/states";
-import { areaPage, input, primaryButton, secondaryButton, title } from "@/components/ui/styles";
-import { isSample } from "../api";
+import { Empty, Pager, QueryView } from "@/components/ui/states";
+import { areaPage, input, muted, secondaryButton, title } from "@/components/ui/styles";
 import { useUsers } from "../hooks/use-users";
 import type { UserFilters, UserRole, UserStatus } from "../types";
-import { CreateUserForm } from "./create-user-form";
 import { UserTable } from "./user-table";
 
 const ROLES: UserRole[] = ["STUDENT", "INSTRUCTOR", "ADMIN"];
@@ -17,7 +14,6 @@ const STATUSES: UserStatus[] = ["ACTIVE", "BLOCKED"];
 export function AdminUsersPage() {
   const t = useTranslations("users");
   const [filters, setFilters] = useState<UserFilters>({ role: "", status: "", q: "", page: 1 });
-  const [isCreating, setIsCreating] = useState(false);
   const users = useUsers(filters);
   const filter = (change: Partial<UserFilters>) => setFilters((old) => ({ ...old, page: 1, ...change }));
 
@@ -28,12 +24,9 @@ export function AdminUsersPage() {
 
   return (
     <main className={areaPage}>
-      <SampleNotice show={isSample} />
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="space-y-1">
         <h1 className={title}>{t("users")}</h1>
-        <button type="button" className={primaryButton} onClick={() => setIsCreating(true)}>
-          {t("create")}
-        </button>
+        <p className={`${muted} max-w-prose`}>{t("add_staff_help")}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <form onSubmit={search} role="search" className="flex min-w-60 flex-1 gap-2">
@@ -75,11 +68,6 @@ export function AdminUsersPage() {
           </>
         )}
       </QueryView>
-      {isCreating && (
-        <Dialog title={t("create")} onClose={() => setIsCreating(false)}>
-          <CreateUserForm onDone={() => setIsCreating(false)} />
-        </Dialog>
-      )}
     </main>
   );
 }

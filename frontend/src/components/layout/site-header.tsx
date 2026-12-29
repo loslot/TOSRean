@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { focus } from "@/components/ui/styles";
-import { AccountButton } from "@/features/auth";
+import { AccountButton, useSession } from "@/features/auth";
 import { LOCALES, saveLocale } from "@/lib/locale";
 
 const LINKS = [
@@ -14,13 +14,36 @@ const LINKS = [
   { href: "/plans", label: "plans" },
 ] as const;
 
-/** TODO: show only the groups of the user's role when login is finished. */
-const MENU = [
-  { group: "learning", links: { "/my-courses": "my_courses", "/badges": "badges", "/verify": "verify" } },
-  { group: "teaching", links: { "/instructor/courses": "teach_courses" } },
-  { group: "admin", links: { "/admin/approvals": "approvals", "/admin/users": "users", "/admin/payments": "payments" } },
-  { group: "account", links: { "/profile": "profile", "/settings": "settings" } },
-] as const;
+type Role = "GUEST" | "STUDENT" | "INSTRUCTOR" | "ADMIN";
+type MenuLink = { href: string; label: "my_courses" | "badges" | "verify" | "teach_courses" | "approvals" | "users" | "payments" | "profile" | "settings"; roles?: Role[] };
+
+/** Links without roles are for everybody. This only hides links: the server checks the role. */
+const MENU: { group: "learning" | "teaching" | "admin" | "account"; links: MenuLink[] }[] = [
+  {
+    group: "learning",
+    links: [
+      { href: "/my-courses", label: "my_courses", roles: ["STUDENT"] },
+      { href: "/badges", label: "badges", roles: ["STUDENT"] },
+      { href: "/verify", label: "verify" },
+    ],
+  },
+  { group: "teaching", links: [{ href: "/instructor/courses", label: "teach_courses", roles: ["INSTRUCTOR"] }] },
+  {
+    group: "admin",
+    links: [
+      { href: "/admin/approvals", label: "approvals", roles: ["ADMIN"] },
+      { href: "/admin/users", label: "users", roles: ["ADMIN"] },
+      { href: "/admin/payments", label: "payments", roles: ["ADMIN"] },
+    ],
+  },
+  {
+    group: "account",
+    links: [
+      { href: "/profile", label: "profile", roles: ["STUDENT", "INSTRUCTOR", "ADMIN"] },
+      { href: "/settings", label: "settings" },
+    ],
+  },
+];
 
 export function SiteHeader() {
   const t = useTranslations("common.nav");
@@ -61,6 +84,10 @@ export function SiteHeader() {
 
 function Menu() {
   const t = useTranslations("common.nav");
+  const role = useSession().data?.role ?? "GUEST";
+  const groups = MENU.map(({ group, links }) => ({ group, links: links.filter(({ roles }) => !roles || roles.includes(role)) })).filter(
+    ({ links }) => links.length > 0,
+  );
   return (
     <details
       className="group relative"
@@ -77,11 +104,11 @@ function Menu() {
         aria-label={t("menu")}
         className="absolute right-0 z-20 mt-2 max-h-[70vh] w-56 space-y-3 overflow-y-auto rounded-lg border border-line bg-surface p-3 shadow-xl"
       >
-        {MENU.map(({ group, links }) => (
+        {groups.map(({ group, links }) => (
           <div key={group}>
             <p className="px-2 text-xs font-semibold text-muted">{t(group)}</p>
             <ul>
-              {Object.entries(links).map(([href, label]) => (
+              {links.map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href} className={`block rounded-md px-2 py-2 text-sm hover:bg-brand-soft ${focus}`}>
                     {t(label)}

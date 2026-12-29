@@ -15,5 +15,10 @@
   "pass": "Passed",
   "fail": "Failed",
   "preview": "Preview",
-  "runner": "Code runner"
+  "runner": "Code runner",
+  "errors": {
+    "too_long": "Your code is longer than 20 KB.",
+    "stopped": "Stopped: the code ran longer than 5 seconds. Is there an endless loop?",
+    "python_failed": "Could not load Python. Check your internet connection."
+  }
 }

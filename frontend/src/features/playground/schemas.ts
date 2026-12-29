@@ -2,6 +2,14 @@ import type { CodeLanguage } from "./types";
 
 export const MAX_CODE_BYTES = 20 * 1024;
 
+/** Errors that are not from the student's code, and their translation keys. The last two come from /runner.html. */
+export const TOO_LONG = "Your code is longer than 20 KB.";
+export const KNOWN_ERRORS = {
+  [TOO_LONG]: "too_long",
+  "Stopped: the code ran longer than 5 seconds.": "stopped",
+  "Could not load Python. Check your internet connection.": "python_failed",
+} as const;
+
 export const LANGUAGES: { value: CodeLanguage; label: string }[] = [
   { value: "javascript", label: "JavaScript" },
   { value: "python", label: "Python" },

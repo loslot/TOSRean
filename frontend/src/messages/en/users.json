@@ -12,9 +12,8 @@
   "language": "Language",
   "bio": "About you",
   "bio_help": "Shown on the course page if you are an instructor.",
-  "email": "Email",
   "users": "Users",
-  "create": "Create account",
+  "add_staff_help": "To add an instructor or admin, ask them to register first. Then change their role here.",
   "search": "Search by name or email",
   "search_button": "Search",
   "all_roles": "All roles",
@@ -30,10 +29,6 @@
   "unblock_title": "Unblock {name}?",
   "change_role": "Change role",
   "change_role_title": "Change the role of {name}",
-  "reset_password": "Set password",
-  "reset_password_title": "Set a temporary password for {name}",
-  "temporary_password": "Temporary password",
-  "temporary_password_help": "At least 8 characters. Ask the user to change it after login.",
   "role": {
     "STUDENT": "Student",
     "INSTRUCTOR": "Instructor",
@@ -59,5 +54,7 @@
       "large": "Large",
       "larger": "Larger"
     }
-  }
+  },
+  "you": "You",
+  "own_account": "Change it in your profile"
 }

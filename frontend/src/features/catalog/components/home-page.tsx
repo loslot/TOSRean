@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { AngkorScene } from "@/components/layout/angkor-scene";
-import { QueryView, SampleNotice } from "@/components/ui/states";
+import { Empty, QueryView } from "@/components/ui/states";
 import { card, link, muted, primaryButton, secondaryButton } from "@/components/ui/styles";
 import { CodeRunner } from "@/features/playground";
-import { isSample } from "../api";
 import { useCatalog } from "../hooks/use-catalog";
 import { NO_FILTERS } from "../schemas";
 import { CourseCard } from "./course-card";
@@ -67,15 +66,18 @@ export function HomePage() {
               {t("home.all")}
             </Link>
           </div>
-          <SampleNotice show={isSample} />
           <QueryView query={courses}>
-            {({ data }) => (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {data.slice(0, 3).map((course) => (
-                  <CourseCard key={course.id} course={course} />
-                ))}
-              </div>
-            )}
+            {({ data }) =>
+              data.length === 0 ? (
+                <Empty>{t("no_courses")}</Empty>
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {data.slice(0, 3).map((course) => (
+                    <CourseCard key={course.id} course={course} />
+                  ))}
+                </div>
+              )
+            }
           </QueryView>
         </section>
       </div>

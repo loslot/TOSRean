@@ -1,7 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCallback, useRef, useState } from "react";
-import { MAX_CODE_BYTES } from "../schemas";
+import { KNOWN_ERRORS, MAX_CODE_BYTES, TOO_LONG } from "../schemas";
 import type { CodeLanguage, CodeTest, RunResult } from "../types";
 
 /** A test is a selector. DOMParser never runs scripts. */
@@ -17,6 +18,12 @@ function checkHtml(code: string, tests: CodeTest[]): RunResult {
   return { output: "", results, error: null };
 }
 
+/** Translates the errors of the runner. Errors of the code itself stay as the language wrote them. */
+export function useRunError() {
+  const t = useTranslations("playground.errors");
+  return (error: string) => (error in KNOWN_ERRORS ? t(KNOWN_ERRORS[error as keyof typeof KNOWN_ERRORS]) : error);
+}
+
 /** Sends code to the sandboxed /runner.html. Render that iframe with the returned props. */
 export function useRunner() {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -24,7 +31,7 @@ export function useRunner() {
   const [isRunning, setIsRunning] = useState(false);
 
   const run = useCallback(async (language: CodeLanguage, code: string, tests: CodeTest[]): Promise<RunResult> => {
-    if (new Blob([code]).size > MAX_CODE_BYTES) return { output: "", results: [], error: "Your code is longer than 20 KB." };
+    if (new Blob([code]).size > MAX_CODE_BYTES) return { output: "", results: [], error: TOO_LONG };
     if (language === "html") return checkHtml(code, tests);
 
     setIsRunning(true);

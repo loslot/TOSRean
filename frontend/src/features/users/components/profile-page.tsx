@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { QueryView, SampleNotice } from "@/components/ui/states";
+import { QueryView } from "@/components/ui/states";
 import { badge, card, muted, page, secondaryButton, title, tones } from "@/components/ui/styles";
 import { ChangePasswordForm, LogoutButton } from "@/features/auth";
 import { formatDate } from "@/lib/utils";
-import { isSample } from "../api";
 import { useMe } from "../hooks/use-users";
 import { ProfileForm } from "./profile-form";
 
@@ -17,7 +16,6 @@ export function ProfilePage() {
 
   return (
     <main className={page}>
-      <SampleNotice show={isSample} />
       <h1 className={title}>{t("profile")}</h1>
       <QueryView query={me}>
         {(user) => (

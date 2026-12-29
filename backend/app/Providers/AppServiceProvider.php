@@ -6,8 +6,10 @@ use App\Features\AiTutor\Services\AiClient;
 use App\Features\AiTutor\Services\GeminiClient;
 use App\Features\Courses\Policies\CoursePolicy;
 use App\Features\Quiz\Policies\QuizPolicy;
+use App\Features\Users\Policies\UserPolicy;
 use App\Models\Course;
 use App\Models\Quiz;
+use App\Models\User;
 use Dedoc\Scramble\Scramble;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -35,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Course::class, CoursePolicy::class);
         Gate::policy(Quiz::class, QuizPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
 
         Event::listen(SocialiteWasCalled::class, [KeycloakExtendSocialite::class, 'handle']);
 

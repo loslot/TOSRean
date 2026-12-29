@@ -2,27 +2,33 @@
 
 namespace App\Features\Users\Controllers;
 
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
+use App\Features\Users\Requests\UpdateUserRequest;
+use App\Features\Users\Resources\UserResource;
+use App\Features\Users\Services\UserService;
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AdminUserController extends Controller
 {
-    public function index()
+    public function __construct(private readonly UserService $users) {}
+
+    public function index(Request $request)
     {
-        abort(501, 'Not implemented');
+        $filters = $request->validate([
+            'role' => ['nullable', Rule::enum(UserRole::class)],
+            'status' => ['nullable', Rule::enum(UserStatus::class)],
+            'q' => ['nullable', 'string', 'max:200'],
+        ]);
+
+        return UserResource::collection($this->users->list($filters));
     }
 
-    public function store()
+    public function update(UpdateUserRequest $request, int $id): UserResource
     {
-        abort(501, 'Not implemented');
-    }
-
-    public function update()
-    {
-        abort(501, 'Not implemented');
-    }
-
-    public function resetPassword()
-    {
-        abort(501, 'Not implemented');
+        return new UserResource($this->users->updateAccess(User::findOrFail($id), $request->validated()));
     }
 }
