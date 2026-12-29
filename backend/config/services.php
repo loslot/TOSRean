@@ -33,6 +33,14 @@ return [
         'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
     ],
 
+    'keycloak' => [
+        'client_id' => env('KEYCLOAK_CLIENT_ID', 'tosrean-api'),
+        'client_secret' => env('KEYCLOAK_CLIENT_SECRET'),
+        'redirect' => env('KEYCLOAK_REDIRECT_URI', 'http://localhost:8000/api/v1/auth/callback'),
+        'base_url' => env('KEYCLOAK_BASE_URL', 'http://localhost:8080'),
+        'realms' => env('KEYCLOAK_REALM', 'tosrean'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

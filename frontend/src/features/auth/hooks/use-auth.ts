@@ -1,22 +1,22 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import * as api from "../api";
 
+/** Null for guests. */
+export const useSession = () => useQuery({ queryKey: ["session"], queryFn: api.getSession });
+
 /** Another user sees other data, so everything that was loaded is dropped. */
-function useSession<T>(mutationFn: (input: T) => Promise<unknown>) {
+export function useLogout() {
   const client = useQueryClient();
   const router = useRouter();
   return useMutation({
-    mutationFn,
+    mutationFn: api.logout,
     onSuccess: () => {
-      client.clear();
+      // Unlike clear(), this also updates what is on the screen, such as the header.
+      void client.resetQueries();
       router.push("/");
     },
   });
 }
-
-export const useLogin = () => useSession(api.login);
-export const useRegister = () => useSession(api.register);
-export const useLogout = () => useSession<void>(api.logout);

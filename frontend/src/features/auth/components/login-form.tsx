@@ -1,19 +1,35 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Field, Form, useZodForm } from "@/components/ui/form";
-import { useLogin } from "../hooks/use-auth";
-import { loginSchema } from "../schemas";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { muted, primaryButton } from "@/components/ui/styles";
+import { loginUrl } from "../api";
 
+/**
+ * Opens Keycloak at once: the email and the password are typed there, never here.
+ * After a refusal (?error=) it waits for a click, so the user can read why. Needs a Suspense around it.
+ */
 export function LoginForm() {
   const t = useTranslations("auth");
-  const login = useLogin();
-  const form = useZodForm(loginSchema, { email: "", password: "" });
+  const url = `${loginUrl}?locale=${useLocale()}`;
+  const hasError = useSearchParams().has("error");
 
+  useEffect(() => {
+    // Replace, so the back button does not return here and open Keycloak again.
+    if (!hasError) window.location.replace(url);
+  }, [hasError, url]);
+
+  if (!hasError) {
+    return (
+      <p role="status" className={muted}>
+        {t("opening")}
+      </p>
+    );
+  }
   return (
-    <Form form={form} submitLabel={t("login")} onSave={login.mutateAsync}>
-      <Field form={form} name="email" type="email" autoComplete="email" label={t("email")} />
-      <Field form={form} name="password" type="password" autoComplete="current-password" label={t("password")} hint={t("forgot")} />
-    </Form>
+    <a href={url} className={primaryButton}>
+      {t("login")}
+    </a>
   );
 }

@@ -1,0 +1,20 @@
+# Local Keycloak for login. Development only: it runs without HTTPS.
+# Start it with: docker compose --env-file backend/.env up -d
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev --import-realm
+    mem_limit: 1g
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD in backend/.env}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Set KEYCLOAK_CLIENT_SECRET in backend/.env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./keycloak/tosrean-realm.json:/opt/keycloak/data/import/tosrean-realm.json:ro
+      - ./keycloak/themes:/opt/keycloak/themes:ro
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:

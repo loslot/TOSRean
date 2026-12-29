@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 /** An error answer from the API. `code` is set for expected refusals, for example AI_LIMIT. */
 export class ApiError extends Error {

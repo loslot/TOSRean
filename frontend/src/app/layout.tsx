@@ -34,8 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense>
             <LocaleProvider>
               <FallingPetals />
-              <SiteHeader />
-              <QueryProvider>{children}</QueryProvider>
+              <QueryProvider>
+                <SiteHeader />
+                {children}
+              </QueryProvider>
               <KhmerFooter />
             </LocaleProvider>
           </Suspense>

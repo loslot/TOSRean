@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { focus, secondaryButton } from "@/components/ui/styles";
+import { focus } from "@/components/ui/styles";
+import { AccountButton } from "@/features/auth";
 import { LOCALES, saveLocale } from "@/lib/locale";
 
 const LINKS = [
@@ -51,9 +52,7 @@ export function SiteHeader() {
           <LanguageSwitch />
           {/* A new key closes the menu after navigation. */}
           <Menu key={pathname} />
-          <Link href="/login" className={secondaryButton}>
-            {t("login")}
-          </Link>
+          <AccountButton />
         </div>
       </div>
     </header>

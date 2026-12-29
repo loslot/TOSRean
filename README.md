@@ -115,6 +115,38 @@ Open `http://localhost:3000`. Use `localhost`, not `127.0.0.1`, because the logi
 | Port 8000 is already in use | Run `php artisan serve --port=8001` and set `NEXT_PUBLIC_API_URL=http://localhost:8001` in `frontend\.env.local`. |
 | `composer run dev` stops with a `pcntl` error | Laravel Pail does not work on Windows. Use `php artisan serve` instead. |
 
+## Login with Keycloak
+
+Keycloak keeps the passwords and shows the login, register and change password pages. Laravel then starts its normal session, so `auth:sanctum` and `role:` work as before. The role and the status of a user stay in TOSRean, not in Keycloak.
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/). In `backend/.env`, copy the `KEYCLOAK_` lines from `.env.example` and choose a value for `KEYCLOAK_CLIENT_SECRET` and `KEYCLOAK_ADMIN_PASSWORD`. Then, in the project folder:
+
+```bash
+docker compose --env-file backend/.env up -d
+cd backend
+composer install
+php artisan migrate
+php artisan db:seed
+```
+
+The first start takes a few minutes. The Keycloak admin page is `http://localhost:8080` (user `admin`).
+
+Local test accounts, password `password`: `student@example.com`, `instructor@example.com`, `admin@example.com`. Run `db:seed` before you log in with them, or they do not get their role.
+
+`keycloak/tosrean-realm.json` is imported only on the first start. To import it again, run `docker compose --env-file backend/.env down -v` first; this deletes the local Keycloak accounts.
+
+The look of the login pages is in `keycloak/themes/tosrean/login`: colors in `resources/css/tosrean.css`, texts in `messages/`. Reload the page to see a change. If you started Keycloak before this theme existed, choose `tosrean` in the admin page under **Realm settings** > **Themes** > **Login theme**, and turn on `km` and `en` under **Localization**.
+
+| Method | Endpoint | Use |
+|---|---|---|
+| GET | `/auth/redirect` | Opens the login page. With `?register=1&is_adult_confirmed=1` it opens the register page. |
+| GET | `/auth/callback` | Keycloak returns here; starts the session. |
+| GET | `/auth/change-password` | Asks for the current password, then the new one. |
+| GET | `/auth/session` | The name and role of the logged-in user, or `null`. Use `fetch`. |
+| POST | `/auth/logout` | Ends the TOSRean and the Keycloak session. |
+
+The other GET routes are pages: open them with a link, not with `fetch`.
+
 ## Folder rules
 
 - Backend code for a feature goes in `backend/app/Features/<Feature>/`. Its routes go in that folder's `routes.php`, and its tests go in `backend/tests/Feature/<Feature>/`.

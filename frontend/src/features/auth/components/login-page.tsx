@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 import { link } from "@/components/ui/styles";
 import { AuthCard } from "./auth-card";
 import { LoginForm } from "./login-form";
@@ -20,7 +21,9 @@ export function LoginPage() {
         </>
       }
     >
-      <LoginForm />
+      <Suspense>
+        <LoginForm />
+      </Suspense>
     </AuthCard>
   );
 }

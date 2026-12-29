@@ -1,0 +1,322 @@
+/* The colors are copied from frontend/src/app/globals.css. */
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap");
+
+:root {
+  --background: #f5f7fa;
+  --foreground: #172033;
+  --surface: #ffffff;
+  --line: #d5dce7;
+  --field: #f8fafd;
+  --field-line: #8492ab;
+  --muted: #55617a;
+  --brand: #2446b8;
+  --brand-strong: #1a3591;
+  --on-brand: #ffffff;
+  --danger: #b3261e;
+  --krama-check: rgb(181 32 46 / 30%);
+  --krama-cloth: #fdf3ef;
+  --sky: linear-gradient(#d3e2f8, #f7e6d6 55%, #f6b877 calc(100% - 5rem));
+  --scene: url("../img/angkor-light.svg");
+}
+
+.pf-v5-theme-dark {
+  --background: #0e1420;
+  --foreground: #e7ecf5;
+  --surface: #172030;
+  --line: #2d3a50;
+  --field: #111927;
+  --field-line: #64748f;
+  --muted: #9eabc2;
+  --brand: #9db4ff;
+  --brand-strong: #bccbff;
+  --on-brand: #0e1420;
+  --danger: #ff9d95;
+  --krama-check: rgb(228 98 108 / 30%);
+  --krama-cloth: #2c1a22;
+  --sky: linear-gradient(#0e1420, #1b2447 55%, #5a3a63 calc(100% - 5rem));
+  --scene: url("../img/angkor-dark.svg");
+}
+
+:root,
+.pf-v5-theme-dark {
+  --pf-v5-global--FontFamily--text: "Google Sans", "Khmer OS Battambang", "Khmer UI", sans-serif;
+  --pf-v5-global--FontFamily--heading: var(--pf-v5-global--FontFamily--text);
+  --pf-v5-global--primary-color--100: var(--brand);
+  --pf-v5-global--primary-color--200: var(--brand-strong);
+  --pf-v5-global--link--Color: var(--brand);
+  --pf-v5-global--link--Color--hover: var(--brand-strong);
+  --pf-v5-global--Color--100: var(--foreground);
+  --pf-v5-global--Color--200: var(--muted);
+}
+
+.login-pf body {
+  min-height: 100vh;
+  background:
+    var(--scene) center bottom / auto 360px no-repeat fixed,
+    var(--sky) fixed;
+  color: var(--foreground);
+}
+
+/* The krama stripe of the website header. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 12px;
+  background-color: var(--krama-cloth);
+  background-image:
+    linear-gradient(90deg, var(--krama-check) 50%, transparent 50%), linear-gradient(var(--krama-check) 50%, transparent 50%);
+  background-size: 12px 12px;
+}
+
+.pf-v5-c-login {
+  background: none;
+}
+
+.pf-v5-c-login__container {
+  grid-template-columns: minmax(0, 28rem);
+}
+
+#kc-header-wrapper {
+  color: var(--foreground) !important;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#kc-header-wrapper strong {
+  color: var(--brand);
+}
+
+.pf-v5-c-login__main {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.pf-v5-c-login__main-header {
+  border-top: 0;
+}
+
+#kc-page-title {
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+:lang(km) #kc-page-title {
+  line-height: 1.6;
+}
+
+.pf-v5-c-form__label-text {
+  font-weight: 500;
+}
+
+/* One border around the whole field. The password field and its eye button share it. */
+.pf-v5-c-form-control,
+.pf-v5-c-input-group {
+  border: 1px solid var(--field-line);
+  border-radius: 0.625rem;
+  background: var(--field);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--Color: var(--foreground);
+  --pf-v5-c-form-control--BackgroundColor: transparent;
+  overflow: hidden;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-input-group .pf-v5-c-button::after {
+  border: 0 !important;
+}
+
+.pf-v5-c-form-control > :is(input, select) {
+  min-height: 2.875rem;
+  padding-inline: 0.875rem;
+  font-size: 1rem;
+  outline: 0;
+}
+
+.pf-v5-c-input-group {
+  overflow: hidden;
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none !important; /* The group around it shows the focus. */
+}
+
+.pf-v5-c-input-group .pf-v5-c-button {
+  height: 100%;
+  padding-inline: 0.875rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.pf-v5-c-input-group__item {
+  border: 0;
+  box-shadow: none;
+}
+
+/* The error icon, in the middle of the taller field. */
+.pf-v5-c-form-control__utilities {
+  align-self: center;
+  padding-block: 0;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button:hover {
+  color: var(--brand);
+}
+
+.pf-v5-c-input-group .pf-v5-c-button:focus-visible {
+  border-radius: 0.5rem;
+  outline-offset: -4px;
+}
+
+:is(.pf-v5-c-form-control, .pf-v5-c-input-group):hover {
+  border-color: var(--muted);
+}
+
+:is(.pf-v5-c-form-control, .pf-v5-c-input-group):has(:is(input, select):focus) {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+}
+
+:is(.pf-v5-c-form-control, .pf-v5-c-input-group):has(input[aria-invalid="true"]) {
+  border-color: var(--danger);
+}
+
+/* Chrome paints saved emails and passwords blue. */
+.pf-v5-c-form-control > input:autofill {
+  box-shadow: inset 0 0 0 100px var(--field);
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+}
+
+/* The title is in the middle. The row with "Back" and the language comes from footer.ftl and moves below it. */
+.pf-v5-c-login__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-v5-c-login__main > .pf-v5-c-login__main-footer {
+  display: contents;
+}
+
+.pf-v5-c-login__main-body {
+  order: 2;
+}
+
+.tosrean-help {
+  order: 3;
+}
+
+/* The language choice of Keycloak itself is hidden. */
+.pf-v5-c-login__main-header {
+  display: block;
+  text-align: center;
+}
+
+.pf-v5-c-login__main-header-utilities {
+  display: none;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  min-height: 2.875rem;
+  border-radius: 0.625rem;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+  background: var(--brand-strong);
+}
+
+.pf-v5-c-button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.pf-v5-c-helper-text__item-text.pf-m-error,
+.pf-v5-c-form__label-required {
+  color: var(--danger);
+}
+
+.tosrean-help {
+  padding: 0 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.tosrean-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  order: 1;
+  padding: 0 2rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.tosrean-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--brand) 11%, transparent);
+  color: var(--brand);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.tosrean-back:hover {
+  background: color-mix(in srgb, var(--brand) 20%, transparent);
+  text-decoration: none;
+}
+
+.tosrean-language {
+  min-height: 2.25rem;
+  margin-inline-start: auto;
+  padding: 0 2rem 0 0.75rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.625rem;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%) calc(100% - 17px) 55% / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentcolor 50%) calc(100% - 12px) 55% / 5px 5px no-repeat,
+    var(--field);
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tosrean-language:hover {
+  border-color: var(--muted);
+}
+
+.tosrean-language:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.pf-v5-c-form .pf-v5-c-button.pf-m-secondary,
+.pf-v5-c-form .pf-v5-c-button.pf-m-secondary::after {
+  border-radius: 0.625rem;
+}

@@ -1,27 +1,33 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Field, Form, useZodForm } from "@/components/ui/form";
-import { changePassword } from "../api";
-import { changePasswordSchema } from "../schemas";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { muted, secondaryButton } from "@/components/ui/styles";
+import { changePasswordUrl } from "../api";
 
 export function ChangePasswordForm() {
   const t = useTranslations("auth");
-  const form = useZodForm(changePasswordSchema, { current_password: "", password: "", password_confirmation: "" });
-
+  const locale = useLocale();
   return (
-    <Form
-      form={form}
-      submitLabel={t("change_password")}
-      doneMessage={t("password_changed")}
-      onSave={async (values) => {
-        await changePassword(values);
-        form.reset();
-      }}
-    >
-      <Field form={form} name="current_password" type="password" autoComplete="current-password" label={t("current_password")} />
-      <Field form={form} name="password" type="password" autoComplete="new-password" label={t("new_password")} hint={t("password_help")} />
-      <Field form={form} name="password_confirmation" type="password" autoComplete="new-password" label={t("password_again")} />
-    </Form>
+    <div className="space-y-4">
+      <p className={muted}>{t("change_password_help")}</p>
+      <a href={`${changePasswordUrl}?locale=${locale}`} className={secondaryButton}>
+        {t("change_password")}
+      </a>
+      <Suspense>
+        <Changed />
+      </Suspense>
+    </div>
+  );
+}
+
+function Changed() {
+  const t = useTranslations("auth");
+  if (useSearchParams().get("password") !== "changed") return null;
+  return (
+    <p role="status" className="text-sm text-success">
+      {t("password_changed")}
+    </p>
   );
 }
